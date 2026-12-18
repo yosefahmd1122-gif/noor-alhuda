@@ -1091,6 +1091,7 @@ footer{
         <div id="adminLoginStatus" class="small-note" style="margin-top:10px;"></div>
 
         <div id="adminPanel" class="admin-panel" style="display:none;">
+            <button type="button" class="action" id="ownerLogoutButton" onclick="logoutOwner()">🚪 تسجيل الخروج من حساب صاحب المنصة</button>
             <button type="button" class="gold-button admin-open-dashboard" onclick="toggleFullAdminDashboard()">⚙️ فتح لوحة التحكم الكاملة</button>
             <div id="fullAdminDashboard" class="admin-dashboard hidden">
                 <div class="admin-dashboard-title"><h3>🛠️ لوحة تحكم منصة نور الهدى</h3><span id="dashboardSaveStatus" class="admin-note"></span></div>
@@ -3699,6 +3700,29 @@ function renderDashboardStats(){
     if(a)a.textContent=all;if(p)p.textContent=pending;if(b)b.textContent=(window.platformSettings.blockedVisitorUids||[]).length;if(s)s.textContent=CONTROLLED_SECTIONS.filter(([id])=>!window.platformSettings.disabledSections.includes(id)).length;
     const st=document.getElementById("dashboardPlatformStatus");if(st)st.innerHTML=window.platformSettings.enabled!==false?"🟢 المنصة مفتوحة للزوار":"🔴 المنصة مغلقة للزوار";
 }
+window.logoutOwner=async()=>{
+    const status=document.getElementById("adminLoginStatus");
+    try{
+        if(auth.currentUser && auth.currentUser.uid===OWNER_UID){
+            await signOut(auth);
+        }
+        currentUser=null;
+        window.currentUser=null;
+        currentAdminConversationId=null;
+        const panel=document.getElementById("adminPanel");
+        if(panel)panel.style.display="none";
+        const dashboard=document.getElementById("fullAdminDashboard");
+        if(dashboard)dashboard.classList.add("hidden");
+        const password=document.getElementById("adminPasswordInput");
+        if(password)password.value="";
+        const reply=document.getElementById("adminReplyBox");
+        if(reply)reply.style.display="none";
+        if(status)status.textContent="✅ تم تسجيل الخروج. يمكنك تسجيل الدخول مرة أخرى بالبريد الإلكتروني وكلمة المرور.";
+    }catch(e){
+        console.error(e);
+        if(status)status.textContent="⚠️ تعذر تسجيل الخروج. حاول مرة أخرى.";
+    }
+};
 window.openAdminPanel=async()=>{
     const emailInput=document.getElementById("adminEmailInput"),passwordInput=document.getElementById("adminPasswordInput"),email=emailInput.value.trim(),password=passwordInput.value,status=document.getElementById("adminLoginStatus"),panel=document.getElementById("adminPanel");
     if(!email||!password){status.textContent="⚠️ اكتب البريد الإلكتروني وكلمة المرور أولًا.";return;}
