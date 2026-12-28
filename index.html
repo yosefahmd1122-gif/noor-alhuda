@@ -601,21 +601,6 @@ footer{
 @media(max-width:600px){.admin-switch{flex-direction:column;align-items:stretch}.chat-message{max-width:94%}}
 
 
-/* ===============================
-   الذكاء الاصطناعي
-================================ */
-.ai-chat-box{margin-top:18px;border:1px solid #d8e7e1;border-radius:18px;overflow:hidden;background:#f8fdfb}
-.ai-messages{min-height:220px;max-height:560px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.ai-message{max-width:88%;padding:13px 16px;border-radius:16px;line-height:1.95;white-space:pre-wrap;word-break:break-word}
-.ai-message.user{align-self:flex-start;background:#dbeafe;border:1px solid #60a5fa;color:#000}
-.ai-message.assistant{align-self:flex-end;background:#edf7f2;border:1px solid #9bc7b9;color:#17352f}
-.ai-message.system{align-self:center;background:#fff8da;border:1px solid #d4af37;color:#4d431d;max-width:96%;font-size:14px}
-.ai-compose{padding:14px;background:#fff;border-top:1px solid #d8e7e1}
-.ai-settings-note{background:#f8fdfb;border:1px dashed #9bc7b9;border-radius:12px;padding:12px;line-height:1.8}
-.ai-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:800px){.ai-settings-grid{grid-template-columns:1fr}.ai-message{max-width:94%}}
-
-
 /* قائمة خيارات الآية بالضغط المطول */
 .ayah-action-menu{
     position:fixed;
@@ -758,24 +743,41 @@ footer{
         <div class="welcome-symbol">☾ ✦ ☽</div>
         <h2>مرحبًا بك في منصة نور الهدى</h2>
         <p>
-            أهلًا بك في منصتنا الإسلامية.
+            أهلًا بك في منصة نور الهدى.
             <br>
-            قبل الدخول، نرجو تسجيل بيانات بسيطة.
+            يجب تسجيل الاسم والعمر أولًا. سيتم إرسال بيانات التسجيل والـUID تلقائيًا إلى لوحة تحكم صاحب المنصة.
         </p>
 
         <label for="userName">الاسم</label>
-        <input id="userName" type="text" placeholder="اكتب اسمك">
+        <input id="userName" type="text" placeholder="اكتب اسمك" autocomplete="name" maxlength="80">
 
         <label for="userAge">العمر</label>
-        <input id="userAge" type="number" min="1" max="120" placeholder="اكتب عمرك">
+        <input id="userAge" type="number" min="1" max="120" step="1" placeholder="اكتب عمرك" inputmode="numeric">
 
-        <button type="button" class="gold-button" onclick="registerUser()">
-            📝 التسجيل والمتابعة
+        <button id="registerUserButton" type="button" class="gold-button" onclick="registerUser()">
+            📝 تسجيل البيانات وإرسالها
         </button>
+        <div id="registrationStatus" class="result-box" style="margin-top:12px;" aria-live="polite"></div>
 
-        <div class="saved-user">
-            بعد التسجيل سيتم فتح نموذج Google Forms.
+        <div id="registrationUidPanel" class="admin-control-card" style="display:none;margin-top:14px;text-align:right;">
+            <h3 style="margin-top:0;">✅ تم إرسال بياناتك لصاحب المنصة</h3>
+            <p>تم حفظ اسمك وعمرك والـUID في لوحة التحكم. انسخ الـUID واحتفظ به.</p>
+            <label for="registrationUidValue">UID الخاص بك</label>
+            <input id="registrationUidValue" type="text" readonly dir="ltr" style="font-size:13px;">
+            <button type="button" class="action" style="margin-top:8px;" onclick="copyRegistrationUid()">📋 نسخ UID</button>
+            <span id="registrationUidStatus" class="admin-note" style="margin-right:8px;"></span>
+            <button type="button" class="gold-button" style="display:block;width:100%;margin-top:12px;" onclick="continueAfterRegistration()">➡️ دخول المنصة</button>
         </div>
+
+        <details style="margin-top:18px;text-align:right;border-top:1px solid #ddcfaa;padding-top:12px;">
+            <summary style="cursor:pointer;color:#075e54;font-weight:bold;">🔐 دخول صاحب المنصة</summary>
+            <label for="welcomeAdminEmail">البريد الإلكتروني</label>
+            <input id="welcomeAdminEmail" type="email" placeholder="البريد الإلكتروني لصاحب المنصة" autocomplete="username">
+            <label for="welcomeAdminPassword">كلمة المرور</label>
+            <input id="welcomeAdminPassword" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+            <button type="button" class="action" style="margin-top:8px;width:100%;" onclick="loginOwnerFromWelcome()">دخول لوحة التحكم</button>
+            <div id="welcomeOwnerLoginStatus" class="admin-note" style="margin-top:8px;" aria-live="polite"></div>
+        </details>
     </div>
 </div>
 
@@ -799,7 +801,6 @@ footer{
     <button onclick="showPage('adhkar')">🤲 الأدعية والأذكار</button>
     <button onclick="showPage('prayer'); loadPrayerTools()">🕌 مواقيت الصلاة والقبلة</button>
     <button onclick="showPage('guide')">📘 دليل المنصة</button>
-    <button onclick="showPage('ai')">🤖 اسأل نور الهدى</button>
     <button onclick="showPage('contact'); initLiveChat();">💬 تواصل معي</button>
 </nav>
 
@@ -821,7 +822,6 @@ footer{
             <button onclick="showPage('adhkar')">🤲 الأدعية والأذكار</button>
             <button onclick="showPage('prayer'); loadPrayerTools()">🕌 مواقيت الصلاة والقبلة</button>
             <button onclick="showPage('guide')">📘 دليل المنصة</button>
-    <button onclick="showPage('ai')">🤖 اسأل نور الهدى</button>
             <button onclick="showPage('contact'); initLiveChat();">💬 تواصل معي</button>
         </div>
     </div>
@@ -1032,24 +1032,6 @@ footer{
     </div>
 </section>
 
-<section id="ai" class="page">
-    <div class="card">
-        <h2>🤖 اسأل نور الهدى</h2>
-        <p>مساعد ذكي للإجابة عن الأسئلة العامة. في المسائل الشرعية الحساسة أو الفتاوى الخاصة، راجع جهة إفتاء موثوقة.</p>
-        <div id="aiStatus" class="result-box">⏳ جاري تجهيز المساعد...</div>
-        <div id="aiChatBox" class="ai-chat-box">
-            <div id="aiMessages" class="ai-messages">
-                <div class="ai-message assistant">السلام عليكم ورحمة الله وبركاته. اكتب سؤالك وسأحاول مساعدتك بإجابة واضحة.</div>
-            </div>
-            <div class="ai-compose">
-                <textarea id="aiInput" rows="4" placeholder="اكتب سؤالك هنا..." autocomplete="off"></textarea>
-                <button type="button" class="gold-button" id="aiSendButton" onclick="askNoorAI()">🤖 إرسال السؤال</button>
-                <button type="button" class="action" onclick="clearNoorAIChat()">🗑️ مسح المحادثة</button>
-            </div>
-        </div>
-    </div>
-</section>
-
 <section id="contact" class="page">
     <div class="card">
         <h2>💬 تواصل معي</h2>
@@ -1101,7 +1083,6 @@ footer{
                     <button type="button" class="admin-tab" onclick="showAdminView('sections',this)">🧩 الأقسام</button>
                     <button type="button" class="admin-tab" onclick="showAdminView('visitors',this)">👥 الزوار</button>
                     <button type="button" class="admin-tab" onclick="showAdminView('general',this)">⚙️ إعدادات المنصة</button>
-                    <button type="button" class="admin-tab" onclick="showAdminView('ai',this)">🤖 الذكاء الاصطناعي</button>
                 </div>
 
                 <div id="adminView-overview" class="admin-view active">
@@ -1146,6 +1127,11 @@ footer{
                 </div>
 
                 <div id="adminView-visitors" class="admin-view">
+                    <div class="admin-control-card" style="margin-bottom:14px;">
+                        <div class="admin-panel-head"><h4>📋 تسجيلات الزوار الجديدة</h4><button type="button" class="action" onclick="loadAdminVisitorRegistrations()">🔄 تحديث التسجيلات</button></div>
+                        <p class="small-note">تظهر هنا بيانات كل زائر سجّل اسمه وعمره، ومعها UID الذي تم إرساله تلقائيًا إلى لوحة التحكم.</p>
+                        <div id="adminVisitorRegistrations" class="admin-conversations">⏳ جاري تحميل التسجيلات...</div>
+                    </div>
                     <div class="admin-control-grid">
                         <div class="admin-control-card">
                             <h4>🚫 حظر زائر</h4>
@@ -1159,39 +1145,6 @@ footer{
                     </div>
                 </div>
 
-
-                <div id="adminView-ai" class="admin-view">
-                    <div class="admin-control-card">
-                        <h4>🤖 إعدادات الذكاء الاصطناعي</h4>
-                        <div class="ai-settings-note">
-                            المساعد يستخدم Firebase AI Logic مع Gemini. يجب تفعيل AI Logic في مشروع Firebase، ثم تفعيل App Check للإنتاج حسب إعدادات مشروعك. لا تضع مفتاح API سريًا داخل ملف المنصة.
-                        </div>
-                        <div class="ai-settings-grid" style="margin-top:14px;">
-                            <div class="admin-control-card">
-                                <h4>🔘 تشغيل المساعد</h4>
-                                <label class="switch-control"><input id="aiEnabled" type="checkbox"> السماح للزوار باستخدام الذكاء الاصطناعي</label>
-                            </div>
-                            <div class="admin-control-card">
-                                <h4>🧠 النموذج</h4>
-                                <select id="aiModel">
-                                    <option value="gemini-3.5-flash">gemini-3.5-flash (بديل مستقر)</option>
-                                    <option value="gemini-3.7-flash">gemini-3.7-flash</option>
-                                    <option value="gemini-3.8-flash">gemini-3.8-flash</option>
-                                    <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-                                </select>
-                            </div>
-                        </div>
-                        <label style="display:block;margin-top:14px;">📝 تعليمات المساعد
-                            <textarea id="aiSystemInstruction" rows="8" placeholder="اكتب هنا طريقة إجابة المساعد..."></textarea>
-                        </label>
-                        <label class="switch-control" style="margin-top:10px;"><input id="aiSaveHistory" type="checkbox"> حفظ أسئلة وإجابات الذكاء الاصطناعي في Firestore</label>
-                        <div style="margin-top:12px;">
-                            <button type="button" class="gold-button" onclick="saveAISettings()">💾 حفظ إعدادات الذكاء الاصطناعي</button>
-                            <button type="button" class="action" onclick="testNoorAI()">🧪 اختبار المساعد</button>
-                        </div>
-                        <div id="aiAdminStatus" class="result-box" style="margin-top:12px;">لم يتم الاختبار بعد.</div>
-                    </div>
-                </div>
 
                 <div id="adminView-general" class="admin-view">
                     <div class="admin-control-card" style="margin-bottom:14px;">
@@ -1286,9 +1239,6 @@ footer{
         <h3>🤲 الأدعية والأذكار</h3>
         <p>يمكنك البحث داخل الأذكار.</p>
 
-        <h3>🤖 اسأل نور الهدى</h3>
-        <p>اكتب سؤالك وسيحاول المساعد الذكي الإجابة عليه. المسائل الشرعية الخاصة تحتاج إلى الرجوع إلى جهة إفتاء موثوقة.</p>
-
     </div>
 </section>
 
@@ -1299,115 +1249,122 @@ footer{
 
 <script>
 
-const googleFormURL =
-    "https://forms.gle/KYqB1A5vAxmETLy18";
+const NOOR_REGISTRATION_VERSION = "noor-visitor-reset-2026-12-28-v1";
+window.NOOR_REGISTRATION_VERSION = NOOR_REGISTRATION_VERSION;
 
-function registerUser(){
-
-    const nameElement =
-        document.getElementById("userName");
-
-    const ageElement =
-        document.getElementById("userAge");
-
-    const welcomeScreen =
-        document.getElementById("welcomeScreen");
-
-    if(!nameElement || !ageElement || !welcomeScreen){
-
-        alert("حدث خطأ في شاشة التسجيل.");
-
-        return;
+// تصفير بيانات الاسم والعمر المحلية القديمة مرة واحدة على كل جهاز.
+// لا يحذف هذا حسابات Firebase أو المحادثات السابقة.
+try {
+    const resetKey = "noorVisitorResetVersion";
+    if (localStorage.getItem(resetKey) !== NOOR_REGISTRATION_VERSION) {
+        ["noorUserName", "noorUserAge", "noorUserResidence"].forEach(k => localStorage.removeItem(k));
+        localStorage.setItem(resetKey, NOOR_REGISTRATION_VERSION);
     }
-
-    const name =
-        nameElement.value.trim();
-
-    const age =
-        ageElement.value.trim();
-
-    if(!name){
-
-        alert("من فضلك اكتب اسمك أولًا.");
-
-        nameElement.focus();
-
-        return;
-    }
-
-    if(!age){
-
-        alert("من فضلك اكتب عمرك أولًا.");
-
-        ageElement.focus();
-
-        return;
-    }
-
-    localStorage.setItem(
-        "noorUserName",
-        name
-    );
-
-    localStorage.setItem(
-        "noorUserAge",
-        age
-    );
-
-    welcomeScreen.style.display =
-        "none";
-
-    const newWindow =
-        window.open(
-            googleFormURL,
-            "_blank"
-        );
-
-    if(!newWindow){
-
-        window.location.href =
-            googleFormURL;
-
-    }
-
+} catch (e) {
+    console.warn("تعذر تصفير بيانات التسجيل المحلية القديمة:", e);
 }
 
-window.addEventListener(
-    "load",
-    function(){
+async function registerUser(){
+    const nameElement = document.getElementById("userName");
+    const ageElement = document.getElementById("userAge");
+    const button = document.getElementById("registerUserButton");
+    const status = document.getElementById("registrationStatus");
+    const name = (nameElement?.value || "").trim();
+    const ageText = (ageElement?.value || "").trim();
+    const age = Number(ageText);
 
-        const name =
-            localStorage.getItem(
-                "noorUserName"
-            );
-
-        const age =
-            localStorage.getItem(
-                "noorUserAge"
-            );
-
-        if(name && age){
-
-            const welcomeScreen =
-                document.getElementById(
-                    "welcomeScreen"
-                );
-
-            if(welcomeScreen){
-
-                welcomeScreen.style.display =
-                    "none";
-
-            }
-
-        }
-
+    if (!name) {
+        alert("من فضلك اكتب اسمك أولًا.");
+        nameElement?.focus();
+        return;
     }
-);
+    if (!ageText || !Number.isInteger(age) || age < 1 || age > 120) {
+        alert("اكتب عمرًا صحيحًا من 1 إلى 120.");
+        ageElement?.focus();
+        return;
+    }
+    if (typeof window.submitNoorVisitorRegistration !== "function") {
+        if (status) status.textContent = "⚠️ نظام التسجيل لم يكتمل تحميله. أعد تحميل الصفحة وحاول مرة أخرى.";
+        return;
+    }
+
+    if (button) button.disabled = true;
+    if (status) status.textContent = "⏳ جاري إنشاء UID وإرسال بيانات التسجيل إلى لوحة التحكم...";
+    try {
+        const result = await window.submitNoorVisitorRegistration({ name, age });
+        const uidInput = document.getElementById("registrationUidValue");
+        const uidPanel = document.getElementById("registrationUidPanel");
+        if (uidInput) uidInput.value = result.uid;
+        if (uidPanel) uidPanel.style.display = "block";
+        if (status) {
+            status.textContent = "✅ تم تسجيل بياناتك وإرسالها إلى صاحب المنصة بنجاح.";
+            status.style.color = "#2e7d32";
+        }
+        if (button) button.textContent = "✅ تم التسجيل";
+    } catch (e) {
+        console.error("visitor registration failed:", e);
+        let message = "⚠️ تعذر إرسال التسجيل. حاول مرة أخرى.";
+        if (e?.code === "permission-denied") {
+            message = "⚠️ Firestore رفض حفظ التسجيل. يجب إضافة قاعدة visitorRegistrations ونشرها أولًا.";
+        } else if (e?.code === "auth/operation-not-allowed" || e?.code === "auth/admin-restricted-operation") {
+            message = "⚠️ فعّل تسجيل الدخول المجهول Anonymous من Firebase Authentication.";
+        } else if (e?.message === "VISITOR_BLOCKED") {
+            message = "🚫 هذا الحساب محظور من استخدام المنصة.";
+        }
+        if (status) {
+            status.textContent = message + (e?.code ? " (" + e.code + ")" : "");
+            status.style.color = "#8f1d2c";
+        }
+    } finally {
+        if (button && !document.getElementById("registrationUidValue")?.value) button.disabled = false;
+    }
+}
+
+async function copyRegistrationUid(){
+    const input = document.getElementById("registrationUidValue");
+    const status = document.getElementById("registrationUidStatus");
+    const uid = input?.value || "";
+    if (!uid) return;
+    try {
+        await navigator.clipboard.writeText(uid);
+        if (status) status.textContent = "✅ تم نسخ UID.";
+    } catch (e) {
+        input.focus();
+        input.select();
+        const ok = document.execCommand("copy");
+        if (status) status.textContent = ok ? "✅ تم نسخ UID." : "حدد UID وانسخه يدويًا.";
+    }
+}
+
+function continueAfterRegistration(){
+    if (!window.noorVisitorRegistered) {
+        alert("سجّل بياناتك أولًا قبل الدخول.");
+        return;
+    }
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    if (welcomeScreen) welcomeScreen.style.display = "none";
+}
+
+async function loginOwnerFromWelcome(){
+    const email=(document.getElementById("welcomeAdminEmail")?.value||"").trim();
+    const password=document.getElementById("welcomeAdminPassword")?.value||"";
+    const status=document.getElementById("welcomeOwnerLoginStatus");
+    if(!email||!password){if(status)status.textContent="اكتب البريد الإلكتروني وكلمة المرور.";return;}
+    const mainEmail=document.getElementById("adminEmailInput");
+    const mainPassword=document.getElementById("adminPasswordInput");
+    if(mainEmail)mainEmail.value=email;
+    if(mainPassword)mainPassword.value=password;
+    if(typeof window.openAdminPanel!=="function"){
+        if(status)status.textContent="نظام دخول الإدارة لم يكتمل تحميله. أعد تحميل الصفحة.";
+        return;
+    }
+    if(status)status.textContent="⏳ جاري التحقق من حساب صاحب المنصة...";
+    await window.openAdminPanel();
+    const actual=document.getElementById("adminLoginStatus")?.textContent||"";
+    if(status)status.textContent=actual||"تعذر تسجيل الدخول. تحقق من البيانات.";
+}
 
 function showPage(id){
-
-    if(id==="ai") setTimeout(()=>initNoorAI(),50);
 
     document
         .querySelectorAll(".page")
@@ -3241,7 +3198,6 @@ window.addEventListener(
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, doc, updateDoc, setDoc, deleteDoc, onSnapshot, query, orderBy, getDocs, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-ai.js";
 
 const firebaseConfig={
     apiKey:"AIzaSyBXvm1UflDiHGjkkVjw-HIJdQ6CtEDlE_8",
@@ -3254,8 +3210,6 @@ const firebaseConfig={
 };
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app), db=getFirestore(app);
-let noorAI=null;
-let noorAIModel=null;
 let currentUser=null;
 let authReadyResolve;
 const authReady=new Promise(resolve=>{authReadyResolve=resolve;});
@@ -3264,14 +3218,93 @@ let currentAdminConversationId=null;
 let unsubscribeMessages=null;
 let unsubscribeAdminMessages=null;
 const OWNER_UID="WCtZOcEYljPwxc3zGuq2sJFznyK2";
+const VISITOR_REGISTRATION_VERSION=window.NOOR_REGISTRATION_VERSION||"noor-visitor-reset-2026-12-28-v1";
+window.noorVisitorRegistered=false;
 const CONTROLLED_SECTIONS=[
-  ["quran","📖 القرآن الكريم"],["recitation","🎧 التلاوة"],["ai","🤖 الذكاء الاصطناعي"],["tafsir","📚 التفسير"],
+  ["quran","📖 القرآن الكريم"],["recitation","🎧 التلاوة"],["tafsir","📚 التفسير"],
   ["contact","💬 تواصل معي"],["rulings","⚖️ الأحكام والفتاوى"],["adhkar","📿 الأذكار"],["prayer","🕌 مواقيت الصلاة والقبلة"],["guide","🧭 الدليل"]
 ];
-window.platformSettings={enabled:true,disabledSections:[],blockedVisitorUids:[],welcomeMessage:"",aiEnabled:false,aiModel:"gemini-3.7-flash",aiSystemInstruction:"أنت مساعد منصة نور الهدى. أجب بالعربية الواضحة، وكن محترمًا ودقيقًا. في الفتاوى والمسائل الشرعية الخاصة أو المختلف فيها نبّه المستخدم إلى ضرورة الرجوع إلى عالم أو جهة إفتاء موثوقة. لا تدّع أنك مفتي، ولا تخترع نصوصًا أو أحاديث.",aiSaveHistory:false};
+window.platformSettings={enabled:true,disabledSections:[],blockedVisitorUids:[],welcomeMessage:""};
 
 function escapeHtml(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
 function chatTime(ts){try{const d=ts?.toDate?ts.toDate():new Date(ts);return Number.isNaN(d.getTime())?"":d.toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"});}catch(e){return "";}}
+
+function setVisitorRegistrationGate(show){
+    const gate=document.getElementById("welcomeScreen");
+    if(gate)gate.style.display=show?"flex":"none";
+}
+
+async function checkVisitorRegistration(user){
+    if(!user){
+        window.noorVisitorRegistered=false;
+        setVisitorRegistrationGate(true);
+        return false;
+    }
+    if(user.uid===OWNER_UID){
+        window.noorVisitorRegistered=true;
+        setVisitorRegistrationGate(false);
+        return true;
+    }
+    try{
+        const snap=await getDoc(doc(db,"visitorRegistrations",user.uid));
+        const data=snap.exists()?snap.data():null;
+        const valid=!!data && data.uid===user.uid && data.registrationVersion===VISITOR_REGISTRATION_VERSION;
+        window.noorVisitorRegistered=valid;
+        if(valid){
+            localStorage.setItem("noorUserName",String(data.name||""));
+            localStorage.setItem("noorUserAge",String(data.age??""));
+            if(data.residence!=null)localStorage.setItem("noorUserResidence",String(data.residence));
+            fillVisitorProfile(data);
+            setVisitorRegistrationGate(false);
+        }else{
+            localStorage.removeItem("noorUserName");
+            localStorage.removeItem("noorUserAge");
+            localStorage.removeItem("noorUserResidence");
+            setVisitorRegistrationGate(true);
+        }
+        return valid;
+    }catch(e){
+        console.error("checkVisitorRegistration:",e);
+        window.noorVisitorRegistered=false;
+        setVisitorRegistrationGate(true);
+        return false;
+    }
+}
+
+window.submitNoorVisitorRegistration=async({name,age})=>{
+    await authReady;
+    if(auth.currentUser?.uid===OWNER_UID)throw new Error("OWNER_ACCOUNT_CANNOT_REGISTER_AS_VISITOR");
+    if(!auth.currentUser || !auth.currentUser.isAnonymous){
+        const cred=await signInAnonymously(auth);
+        currentUser=cred.user;
+        window.currentUser=currentUser;
+    }else{
+        currentUser=auth.currentUser;
+        window.currentUser=currentUser;
+    }
+    const uid=currentUser?.uid;
+    if(!uid)throw new Error("NO_VISITOR_UID");
+    if(isVisitorBlocked(uid))throw new Error("VISITOR_BLOCKED");
+
+    const ref=doc(db,"visitorRegistrations",uid);
+    const existing=await getDoc(ref);
+    const payload={
+        uid,
+        name:String(name).trim(),
+        age:Number(age),
+        registrationVersion:VISITOR_REGISTRATION_VERSION,
+        updatedAt:serverTimestamp()
+    };
+    if(!existing.exists())payload.createdAt=serverTimestamp();
+    await setDoc(ref,payload,{merge:true});
+
+    localStorage.setItem("noorUserName",payload.name);
+    localStorage.setItem("noorUserAge",String(payload.age));
+    localStorage.setItem("noorRegistrationResetVersion",VISITOR_REGISTRATION_VERSION);
+    window.noorVisitorRegistered=true;
+    fillVisitorProfile({name:payload.name,age:payload.age});
+    return {uid};
+};
 
 async function initLiveChat(){
     await authReady;
@@ -3299,6 +3332,12 @@ async function initLiveChat(){
             applyPlatformSettings(window.platformSettings||{});
             box.style.display="none";
             status.innerHTML='<b style="color:#8f1d2c">🚫 تم حظرك من استخدام هذه المنصة.</b>';
+            return;
+        }
+
+        if(!await checkVisitorRegistration(currentUser)){
+            box.style.display="none";
+            status.innerHTML="📝 سجّل اسمك وعمرك أولًا من شاشة التسجيل قبل استخدام المحادثة.";
             return;
         }
 
@@ -3364,12 +3403,13 @@ window.saveVisitorProfile=async()=>{
 
         // حفظ البيانات في Firestore تحت UID الزائر نفسه.
         await setDoc(
-            doc(db,"visitorProfiles",currentUser.uid),
+            doc(db,"visitorRegistrations",currentUser.uid),
             {
                 name:profile.name,
-                age:profile.age,
+                age:Number(profile.age),
                 residence:profile.residence,
                 uid:currentUser.uid,
+                registrationVersion:VISITOR_REGISTRATION_VERSION,
                 updatedAt:serverTimestamp()
             },
             {merge:true}
@@ -3418,7 +3458,7 @@ async function loadVisitorProfile(){
     });
 
     try{
-        const snap=await getDoc(doc(db,"visitorProfiles",currentUser.uid));
+        const snap=await getDoc(doc(db,"visitorRegistrations",currentUser.uid));
         if(snap.exists()){
             const data=snap.data();
             fillVisitorProfile(data);
@@ -3433,36 +3473,87 @@ async function loadVisitorProfile(){
 }
 
 window.sendChatMessage=async()=>{
-    const input=document.getElementById("chatInput"),btn=document.getElementById("chatSendButton"),text=input?.value.trim();
+    const input=document.getElementById("chatInput");
+    const btn=document.getElementById("chatSendButton");
+    const status=document.getElementById("chatStatus");
+    const text=input?.value.trim();
     if(!text)return;
-    if(!currentUser||!currentUser.isAnonymous){await initLiveChat();if(!currentUser)return;}
+
+    if(!currentUser || !currentUser.isAnonymous){
+        await initLiveChat();
+        currentUser=auth.currentUser||currentUser;
+        if(!currentUser || !currentUser.isAnonymous)return;
+    }
+
+    if(!await checkVisitorRegistration(currentUser)){
+        if(status)status.textContent="📝 يجب تسجيل الاسم والعمر أولًا قبل إرسال الرسائل.";
+        return;
+    }
+
     if(isVisitorBlocked(currentUser.uid)){
         applyPlatformSettings(window.platformSettings||{});
         return;
     }
-    btn.disabled=true;
+
+    if(btn)btn.disabled=true;
+
     try{
-        if(!currentConversationId){
+        // تحقق من أن المحادثة المحفوظة تخص الزائر الحالي قبل تحديثها.
+        let conversationIsValid=false;
+        if(currentConversationId){
+            try{
+                const oldConversation=await getDoc(doc(db,"conversations",currentConversationId));
+                conversationIsValid=oldConversation.exists()
+                    && oldConversation.data().visitorUid===currentUser.uid;
+            }catch(readError){
+                // قد يكون المعرّف محفوظًا من جلسة زائر سابقة أو لم تعد له صلاحية قراءة.
+                console.warn("تعذر التحقق من المحادثة المحفوظة؛ سيتم إنشاء محادثة جديدة.",readError);
+                conversationIsValid=false;
+            }
+        }
+
+        if(!conversationIsValid){
+            currentConversationId=null;
+            localStorage.removeItem("noorLiveConversationId");
+
             const c=await addDoc(collection(db,"conversations"),{
                 visitorUid:currentUser.uid,
                 visitorName:document.getElementById("visitorNameInput")?.value.trim()||localStorage.getItem("noorUserName")||"زائر",
                 visitorAge:document.getElementById("visitorAgeInput")?.value.trim()||"",
                 visitorResidence:document.getElementById("visitorResidenceInput")?.value.trim()||"",
-                question:text,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),answered:false
+                question:text,
+                createdAt:serverTimestamp(),
+                updatedAt:serverTimestamp(),
+                answered:false
             });
-            currentConversationId=c.id;localStorage.setItem("noorLiveConversationId",c.id);subscribeToMessages(c.id);
+
+            currentConversationId=c.id;
+            localStorage.setItem("noorLiveConversationId",c.id);
+            subscribeToMessages(c.id);
         }else{
             await updateDoc(doc(db,"conversations",currentConversationId),{
-                updatedAt:serverTimestamp(),answered:false,
+                updatedAt:serverTimestamp(),
+                answered:false,
                 question:text,
                 visitorName:document.getElementById("visitorNameInput")?.value.trim()||localStorage.getItem("noorUserName")||"زائر"
             });
         }
-        await addDoc(collection(db,"conversations",currentConversationId,"messages"),{sender:"visitor",text,createdAt:serverTimestamp()});
+
+        await addDoc(collection(db,"conversations",currentConversationId,"messages"),{
+            sender:"visitor",
+            text,
+            createdAt:serverTimestamp()
+        });
+
         input.value="";
-        document.getElementById("chatStatus").innerHTML="✅ تم إرسال سؤالك. ستظهر الإجابة هنا عندما يرد صاحب المنصة.";
-    }catch(e){console.error(e);document.getElementById("chatStatus").innerHTML="⚠️ لم يتم إرسال السؤال. تأكد من قواعد Firestore.";}
-    finally{btn.disabled=false;}
+        if(status)status.textContent="✅ تم إرسال سؤالك. ستظهر الإجابة هنا عندما يرد صاحب المنصة.";
+
+    }catch(e){
+        console.error("Noor Alhuda chat send error:",e);
+        if(status)status.textContent="⚠️ لم يتم إرسال السؤال. رمز الخطأ: "+(e.code||e.message||"غير معروف");
+    }finally{
+        if(btn)btn.disabled=false;
+    }
 };
 function subscribeToMessages(id){
     if(unsubscribeMessages)unsubscribeMessages();
@@ -3475,111 +3566,19 @@ function subscribeToMessages(id){
 }
 
 window.toggleFullAdminDashboard=()=>{const d=document.getElementById("fullAdminDashboard");if(!d)return;d.classList.toggle("hidden");if(!d.classList.contains("hidden")){renderPlatformControls();renderDashboardStats();}};
-window.showAdminView=(name,btn)=>{document.querySelectorAll(".admin-view").forEach(v=>v.classList.remove("active"));document.getElementById("adminView-"+name)?.classList.add("active");document.querySelectorAll(".admin-tab").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");if(name==="replies")window.loadAdminConversations();if(name==="overview")renderDashboardStats();};
+window.showAdminView=(name,btn)=>{document.querySelectorAll(".admin-view").forEach(v=>v.classList.remove("active"));document.getElementById("adminView-"+name)?.classList.add("active");document.querySelectorAll(".admin-tab").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");if(name==="replies")window.loadAdminConversations();if(name==="visitors")window.loadAdminVisitorRegistrations();if(name==="overview")renderDashboardStats();};
 function renderPlatformControls(){
     const ps=window.platformSettings||{};
     const list=document.getElementById("sectionControlList");
     if(list)list.innerHTML=CONTROLLED_SECTIONS.map(([id,label])=>`<label class="section-control-item"><input type="checkbox" data-section="${id}" ${!ps.disabledSections.includes(id)?"checked":""}> ${label}</label>`).join("");
     const en=document.getElementById("platformEnabled");if(en)en.checked=ps.enabled!==false;
     const w=document.getElementById("platformWelcome");if(w)w.value=ps.welcomeMessage||"";
-    const ae=document.getElementById("aiEnabled");if(ae)ae.checked=ps.aiEnabled===true;
-    const am=document.getElementById("aiModel");if(am)am.value=ps.aiModel||"gemini-3.7-flash";
-    const asi=document.getElementById("aiSystemInstruction");if(asi)asi.value=ps.aiSystemInstruction||"";
-    const ah=document.getElementById("aiSaveHistory");if(ah)ah.checked=ps.aiSaveHistory===true;
     renderBlockedUsers();renderDashboardStats();
 }
 function collectPlatformSettings(){
     const disabled=[];document.querySelectorAll("#sectionControlList input[data-section]").forEach(i=>{if(!i.checked)disabled.push(i.dataset.section);});
-    return {enabled:document.getElementById("platformEnabled")?.checked!==false,disabledSections:disabled,blockedVisitorUids:Array.isArray(window.platformSettings.blockedVisitorUids)?window.platformSettings.blockedVisitorUids:[],welcomeMessage:(document.getElementById("platformWelcome")?.value||"").trim(),aiEnabled:document.getElementById("aiEnabled")?.checked===true,aiModel:(document.getElementById("aiModel")?.value||"gemini-3.7-flash").trim(),aiSystemInstruction:(document.getElementById("aiSystemInstruction")?.value||"").trim(),aiSaveHistory:document.getElementById("aiSaveHistory")?.checked===true};
+    return {enabled:document.getElementById("platformEnabled")?.checked!==false,disabledSections:disabled,blockedVisitorUids:Array.isArray(window.platformSettings.blockedVisitorUids)?window.platformSettings.blockedVisitorUids:[],welcomeMessage:(document.getElementById("platformWelcome")?.value||"").trim()};
 }
-
-window.saveAISettings=async()=>{
-    currentUser=auth.currentUser||currentUser;
-    if(!currentUser||currentUser.uid!==OWNER_UID){alert("يجب تسجيل الدخول بحساب صاحب المنصة أولًا.");return;}
-    const data={aiEnabled:document.getElementById("aiEnabled")?.checked===true,aiModel:(document.getElementById("aiModel")?.value||"gemini-3.7-flash").trim(),aiSystemInstruction:(document.getElementById("aiSystemInstruction")?.value||"").trim(),aiSaveHistory:document.getElementById("aiSaveHistory")?.checked===true};
-    try{
-        await setDoc(doc(db,"platformSettings","main"),data,{merge:true});
-        window.platformSettings={...(window.platformSettings||{}),...data};
-        noorAI=null; noorAIModel=null;
-        const st=document.getElementById("aiAdminStatus");if(st)st.innerHTML="✅ تم حفظ إعدادات الذكاء الاصطناعي.";
-    }catch(e){console.error(e);alert("تعذر حفظ إعدادات الذكاء الاصطناعي. تأكد من صلاحيات Firestore.");}
-};
-
-async function initNoorAI(){
-    const status=document.getElementById("aiStatus");
-    if(!status)return;
-    const ps=window.platformSettings||{};
-    if((auth.currentUser?.uid!==OWNER_UID) && isVisitorBlocked(auth.currentUser?.uid)){status.innerHTML='<b style="color:#8f1d2c">🚫 تم حظرك من استخدام هذه المنصة.</b>';return false;}
-    if(ps.aiEnabled!==true){status.textContent="🔒 المساعد الذكي غير متاح حاليًا.";return false;}
-    try{
-        if(!noorAI){noorAI=getAI(app,{backend:new GoogleAIBackend()});}
-        const modelName=ps.aiModel||"gemini-3.7-flash";
-        noorAIModel=getGenerativeModel(noorAI,{model:modelName,systemInstruction:ps.aiSystemInstruction||"أنت مساعد منصة نور الهدى. أجب بالعربية الواضحة والدقيقة، ولا تدّع أنك مفتي."});
-        status.textContent="🟢 المساعد الذكي جاهز. اكتب سؤالك.";
-        return true;
-    }catch(e){
-        console.error("Noor AI INIT ERROR",e);
-        const code=e?.code||"غير معروف";
-        const message=e?.message||String(e)||"خطأ غير معروف";
-        status.innerHTML="⚠️ تعذر تجهيز المساعد.<br><b>رمز الخطأ:</b> "+escapeHtml(code)+"<br><b>التفاصيل:</b> "+escapeHtml(message);
-        return false;
-    }
-}
-
-function addNoorAIMessage(text,type){
-    const c=document.getElementById("aiMessages");if(!c)return;
-    const el=document.createElement("div");el.className="ai-message "+type;el.textContent=text;c.appendChild(el);c.scrollTop=c.scrollHeight;
-}
-window.clearNoorAIChat=()=>{const c=document.getElementById("aiMessages");if(c)c.innerHTML='<div class="ai-message assistant">تم مسح المحادثة. اكتب سؤالك من جديد.</div>';};
-window.askNoorAI=async()=>{
-    const input=document.getElementById("aiInput"),btn=document.getElementById("aiSendButton"),status=document.getElementById("aiStatus"),text=input?.value.trim()||"";
-    if(!text){alert("اكتب سؤالك أولًا.");return;}
-    if(!auth.currentUser){try{await signInAnonymously(auth);}catch(e){console.error(e);}}
-    if(isVisitorBlocked(auth.currentUser?.uid)){applyPlatformSettings(window.platformSettings||{});return;}
-    if(!(await initNoorAI()))return;
-    addNoorAIMessage(text,"user"); input.value=""; if(btn)btn.disabled=true; if(status)status.textContent="⏳ جاري تجهيز الإجابة...";
-    try{
-        const result=await noorAIModel.generateContent(text);
-        const answer=result.response.text()||"لم أتمكن من توليد إجابة الآن.";
-        addNoorAIMessage(answer,"assistant");
-        if((window.platformSettings||{}).aiSaveHistory===true && auth.currentUser){
-            await addDoc(collection(db,"aiQuestions"),{visitorUid:auth.currentUser.uid,visitorName:localStorage.getItem("noorUserName")||"زائر",question:text,answer,model:window.platformSettings.aiModel||"gemini-3.7-flash",createdAt:serverTimestamp()});
-        }
-        if(status)status.textContent="✅ تم إعداد الإجابة.";
-    }catch(e){
-        console.error("Noor AI FULL ERROR",e);
-        const code=e?.code||"غير معروف";
-        const message=e?.message||String(e)||"خطأ غير معروف";
-        let hint="";
-        if(/app.?check|appcheck/i.test(message)||/app.?check/i.test(code)){
-            hint="السبب المحتمل: App Check غير مفعّل أو غير مضبوط لهذا الموقع.";
-        }else if(/permission|unauth|unauthorized|403/i.test(message)||/permission|unauth/i.test(code)){
-            hint="السبب المحتمل: صلاحيات Firebase أو AI Logic تمنع الطلب.";
-        }else if(/not.?found|404|model/i.test(message)){
-            hint="السبب المحتمل: اسم النموذج غير متاح أو غير مدعوم في إعداد Firebase AI Logic الحالي. جرّب نموذجًا متاحًا في مشروعك من إعدادات المساعد، ثم اضغط اختبار المساعد.";
-        }else if(/400|invalid/i.test(message)||/invalid/i.test(code)){
-            hint="السبب المحتمل: إعداد غير صحيح في طلب الذكاء الاصطناعي.";
-        }else if(/429|quota|resource.?exhausted/i.test(message)||/quota|resource.?exhausted/i.test(code)){
-            hint="السبب المحتمل: تم تجاوز حصة الاستخدام أو معدل الطلبات. انتظر حتى تتجدد الحصة، وتحقق من خطة Firebase AI Logic وحدود النموذج. تبديل اسم النموذج وحده لا يحل خطأ الحصة.";
-        }
-        addNoorAIMessage("⚠️ تعذر الحصول على الإجابة.\n\nرمز الخطأ: "+code+"\nالتفاصيل: "+message+(hint?"\n\n"+hint:"")+"\n\nإذا أرسلت لي رمز الخطأ والتفاصيل الظاهرة هنا، أقدر أحدد لك الإعداد المطلوب.","system");
-        if(status)status.textContent="⚠️ ظهر خطأ مفصل أسفل الرسالة.";
-    }finally{if(btn)btn.disabled=false;}
-};
-window.testNoorAI=async()=>{
-    const st=document.getElementById("aiAdminStatus");if(st)st.textContent="⏳ جاري اختبار المساعد...";
-    const ok=await initNoorAI();
-    if(!ok){if(st)st.textContent="⚠️ فشل تهيئة المساعد. راجع إعدادات Firebase AI Logic.";return;}
-    try{
-        const r=await noorAIModel.generateContent("أجب بجملة قصيرة: ما اسم هذه المنصة؟");
-        if(st)st.innerHTML="✅ الاختبار نجح: "+escapeHtml(r.response.text()||"");
-    }catch(e){
-        console.error("Noor AI TEST ERROR",e);
-        const code=e?.code||"غير معروف";
-        const message=e?.message||String(e)||"خطأ غير معروف";
-        if(st)st.innerHTML="❌ الاختبار فشل.<br><b>رمز الخطأ:</b> "+escapeHtml(code)+"<br><b>التفاصيل:</b> "+escapeHtml(message)+"<br><br>هذا النص سيساعدنا على تحديد المشكلة بدقة.";
-    }
-};
 
 window.savePlatformSettings=async()=>{
     currentUser=auth.currentUser||currentUser;
@@ -3589,7 +3588,8 @@ window.savePlatformSettings=async()=>{
 function renderBlockedUsers(){const c=document.getElementById("blockedUsersList");if(!c)return;const arr=window.platformSettings.blockedVisitorUids||[];c.innerHTML=arr.length?arr.map(uid=>`<div class="blocked-user-item"><code>${escapeHtml(uid)}</code><button type="button" class="danger-small" onclick="unblockVisitor('${escapeHtml(uid)}')">🔓 فك الحظر</button></div>`).join(""):"لا يوجد زوار محظورون.";}
 window.blockVisitor=async()=>{const input=document.getElementById("blockVisitorUid"),uid=(input?.value||"").trim();if(!uid)return alert("اكتب UID الزائر أولًا.");const arr=[...(window.platformSettings.blockedVisitorUids||[])];if(!arr.includes(uid))arr.push(uid);window.platformSettings.blockedVisitorUids=arr;await window.savePlatformSettings();if(input)input.value="";};
 window.unblockVisitor=async(uid)=>{window.platformSettings.blockedVisitorUids=(window.platformSettings.blockedVisitorUids||[]).filter(x=>x!==uid);await window.savePlatformSettings();};
-async function loadPlatformSettings(){try{onSnapshot(doc(db,"platformSettings","main"),snap=>{const data=snap.exists()?snap.data():{};window.platformSettings={enabled:data.enabled!==false,disabledSections:Array.isArray(data.disabledSections)?data.disabledSections:[],blockedVisitorUids:Array.isArray(data.blockedVisitorUids)?data.blockedVisitorUids:[],welcomeMessage:data.welcomeMessage||"",aiEnabled:data.aiEnabled===true,aiModel:data.aiModel||"gemini-3.7-flash",aiSystemInstruction:data.aiSystemInstruction||"أنت مساعد منصة نور الهدى. أجب بالعربية الواضحة والدقيقة. في الفتاوى والمسائل الشرعية الخاصة أو المختلف فيها نبّه المستخدم إلى ضرورة الرجوع إلى جهة إفتاء موثوقة. لا تدّع أنك مفتي ولا تخترع نصوصًا أو أحاديث.",aiSaveHistory:data.aiSaveHistory===true};applyPlatformSettings(window.platformSettings);if(currentUser?.uid===OWNER_UID)renderPlatformControls();});}catch(e){console.error(e);}}
+async function loadPlatformSettings(){if(platformSettingsListenerStarted||!auth.currentUser)return;platformSettingsListenerStarted=true;try{onSnapshot(doc(db,"platformSettings","main"),snap=>{const data=snap.exists()?snap.data():{};window.platformSettings={enabled:data.enabled!==false,disabledSections:Array.isArray(data.disabledSections)?data.disabledSections:[],blockedVisitorUids:Array.isArray(data.blockedVisitorUids)?data.blockedVisitorUids:[],welcomeMessage:data.welcomeMessage||""};applyPlatformSettings(window.platformSettings);if(currentUser?.uid===OWNER_UID)renderPlatformControls();},err=>{platformSettingsListenerStarted=false;console.error("platform settings listener:",err);});}catch(e){platformSettingsListenerStarted=false;console.error(e);}}
+let platformSettingsListenerStarted=false;
 function isVisitorBlocked(uid){
     if(!uid) return false;
     const blocked=Array.isArray(window.platformSettings?.blockedVisitorUids)
@@ -3684,7 +3684,7 @@ window.setPlatformOpen=async function(isOpen){
         return;
     }
     const current=window.platformSettings||{};
-    const data={enabled:!!isOpen,disabledSections:Array.isArray(current.disabledSections)?current.disabledSections:[],blockedVisitorUids:Array.isArray(current.blockedVisitorUids)?current.blockedVisitorUids:[],welcomeMessage:current.welcomeMessage||"",aiEnabled:current.aiEnabled===true,aiModel:current.aiModel||"gemini-3.7-flash",aiSystemInstruction:current.aiSystemInstruction||"",aiSaveHistory:current.aiSaveHistory===true};
+    const data={enabled:!!isOpen,disabledSections:Array.isArray(current.disabledSections)?current.disabledSections:[],blockedVisitorUids:Array.isArray(current.blockedVisitorUids)?current.blockedVisitorUids:[],welcomeMessage:current.welcomeMessage||""};
     try{
         await setDoc(doc(db,"platformSettings","main"),data,{merge:true});
         window.platformSettings={...current,...data};
@@ -3736,6 +3736,58 @@ window.openAdminPanel=async()=>{
         panel.style.display="block";status.textContent="✅ تم تسجيل الدخول كصاحب المنصة.";renderPlatformControls();await window.loadAdminConversations();
     }catch(e){console.error(e);status.textContent="⚠️ تعذر تسجيل الدخول. تأكد من البريد وكلمة المرور. ("+(e?.code||"unknown")+")";}
 };
+window.copyAdminVisitorUid=async(uid)=>{
+    try{
+        await navigator.clipboard.writeText(String(uid||""));
+        const status=document.getElementById("adminVisitorCopyStatus");
+        if(status)status.textContent="✅ تم نسخ UID.";
+    }catch(e){
+        const status=document.getElementById("adminVisitorCopyStatus");
+        if(status)status.textContent="تعذر النسخ التلقائي؛ حدد UID وانسخه يدويًا.";
+    }
+};
+window.loadAdminVisitorRegistrations=async()=>{
+    currentUser=auth.currentUser||currentUser;
+    const container=document.getElementById("adminVisitorRegistrations");
+    if(!container)return;
+    if(!currentUser||currentUser.uid!==OWNER_UID){container.textContent="يجب تسجيل الدخول بحساب صاحب المنصة.";return;}
+    container.textContent="⏳ جاري تحميل تسجيلات الزوار...";
+    try{
+        const snap=await getDocs(collection(db,"visitorRegistrations"));
+        const rows=snap.docs.map(d=>({id:d.id,data:d.data()})).sort((a,b)=>{
+            const ta=a.data.updatedAt?.toMillis?a.data.updatedAt.toMillis():0;
+            const tb=b.data.updatedAt?.toMillis?b.data.updatedAt.toMillis():0;
+            return tb-ta;
+        });
+        if(!rows.length){container.textContent="لا توجد تسجيلات حتى الآن.";return;}
+        container.innerHTML="";
+        rows.forEach(({id,data})=>{
+            const item=document.createElement("div");
+            item.className="admin-conversation answered";
+            item.style.cursor="default";
+            item.innerHTML="<strong>👤 "+escapeHtml(data.name||"زائر")+"</strong>"+
+                "<div style='margin-top:6px;'>العمر: "+escapeHtml(data.age??"غير مسجل")+"</div>"+
+                "<div class='admin-user-profile'><b>🆔 UID:</b> <code dir='ltr'>"+escapeHtml(data.uid||id)+"</code></div>"+
+                "<div class='chat-meta'>تاريخ التسجيل: "+escapeHtml(chatTime(data.createdAt||data.updatedAt))+"</div>";
+            const copy=document.createElement("button");
+            copy.type="button";
+            copy.className="action";
+            copy.style.marginTop="8px";
+            copy.textContent="📋 نسخ UID";
+            copy.addEventListener("click",()=>window.copyAdminVisitorUid(data.uid||id));
+            item.appendChild(copy);
+            container.appendChild(item);
+        });
+        const count=document.createElement("div");
+        count.className="admin-note";
+        count.textContent="إجمالي التسجيلات: "+rows.length;
+        container.appendChild(count);
+    }catch(e){
+        console.error("loadAdminVisitorRegistrations:",e);
+        container.textContent="⚠️ تعذر تحميل التسجيلات. تأكد من نشر قاعدة visitorRegistrations في Firestore.";
+    }
+};
+
 window.loadAdminConversations=async()=>{
     currentUser=auth.currentUser||currentUser;
     if(!currentUser||currentUser.uid!==OWNER_UID){alert("يجب تسجيل الدخول بحساب صاحب المنصة أولًا.");return;}
@@ -3957,7 +4009,7 @@ window.sendAdminReply=async()=>{
 };
 
 
-onAuthStateChanged(auth,(user)=>{
+onAuthStateChanged(auth,async(user)=>{
     currentUser=user;
     window.currentUser=user;
     authReadyResolve();
@@ -3966,13 +4018,21 @@ onAuthStateChanged(auth,(user)=>{
         emailInput.value=localStorage.getItem("noorAdminEmail")||((user?.uid===OWNER_UID)?(user.email||""):"");
     }
     applyPlatformSettings(window.platformSettings||{});
+    if(user)loadPlatformSettings();
     if(user?.uid===OWNER_UID){
+        window.noorVisitorRegistered=true;
+        setVisitorRegistrationGate(false);
         const panel=document.getElementById("adminPanel");
         const status=document.getElementById("adminLoginStatus");
         if(panel)panel.style.display="block";
         if(status)status.textContent="✅ مسجل الدخول كصاحب المنصة.";
         renderPlatformControls();
         applyPlatformSettings(window.platformSettings||{});
+    }else if(user){
+        await checkVisitorRegistration(user);
+    }else{
+        window.noorVisitorRegistered=false;
+        setVisitorRegistrationGate(true);
     }
 });
 
@@ -4154,7 +4214,7 @@ window.addEventListener("load",()=>{loadPlatformSettings();});
 
 
 <script>
-/* مواقيت الصلاة والقبلة: إضافة مستقلة لا تعتمد على الذكاء الاصطناعي */
+/* مواقيت الصلاة والقبلة */
 (function(){
   const $ = id => document.getElementById(id);
   let prayerCoords = null;
