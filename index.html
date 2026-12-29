@@ -709,6 +709,102 @@ footer{
 @media(max-width:650px){.prayer-location-row{grid-template-columns:1fr}.prayer-location-row button{width:100%}.qibla-compass{width:210px;height:210px}.qibla-compass-wrap{gap:18px}}
 
 </style>
+<style id="noor-animated-interface">
+:root{--noor-green:#063f36;--noor-deep:#032c27;--noor-gold:#d6b64b;--noor-cream:#fffaf0}
+html{scroll-behavior:smooth}
+body{
+  background:radial-gradient(ellipse at 12% 12%,rgba(201,162,39,.18),transparent 34%),
+             radial-gradient(ellipse at 88% 28%,rgba(13,133,107,.24),transparent 38%),
+             linear-gradient(145deg,#032d28 0%,#064b3e 48%,#032f2a 100%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;top:0;left:0;right:0;bottom:0;padding:0;
+  pointer-events:none;z-index:0;opacity:.25;text-align:initial;font-size:initial;letter-spacing:normal;
+  background-image:radial-gradient(rgba(230,202,111,.42) 1px,transparent 1.5px),
+                   radial-gradient(rgba(255,255,255,.15) 1px,transparent 1.5px);
+  background-size:54px 54px,91px 91px;background-position:0 0,22px 27px;
+  animation:noorPatternDrift 48s linear infinite;
+}
+body::after{
+  content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 25% 45%,rgba(208,173,70,.10),transparent 24%),
+             radial-gradient(circle at 72% 58%,rgba(30,160,127,.13),transparent 25%);
+  animation:noorAmbient 17s ease-in-out infinite alternate;
+}
+header{
+  overflow:hidden;isolation:isolate;
+  background:linear-gradient(115deg,#032e28,#075b4b,#0a745c,#043b32);
+  background-size:240% 240%;animation:noorHeaderFlow 18s ease infinite;
+  box-shadow:0 12px 34px rgba(0,0,0,.22);
+}
+header::before{
+  content:"☾";position:absolute;left:7%;top:4px;font-size:clamp(70px,13vw,150px);
+  color:rgba(244,221,145,.10);line-height:1;transform:rotate(-18deg);
+  animation:noorMoonFloat 7s ease-in-out infinite;pointer-events:none;z-index:-1;
+}
+header h1{text-shadow:0 4px 24px rgba(0,0,0,.28);animation:noorTitleGlow 5s ease-in-out infinite alternate}
+header::after{animation:noorGoldPulse 4s ease-in-out infinite}
+nav{
+  backdrop-filter:blur(14px);background:rgba(3,46,39,.93);
+  border-bottom:1px solid rgba(214,182,75,.38);box-shadow:0 8px 24px rgba(0,0,0,.17);
+}
+nav button,.home-buttons button,.action,.gold-button{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease,filter .22s ease}
+nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
+  transform:translateY(-3px);box-shadow:0 9px 22px rgba(0,0,0,.17);filter:saturate(1.08)
+}
+.page.active{animation:noorPageIn .55s cubic-bezier(.2,.7,.2,1) both}
+.card{
+  box-shadow:0 13px 34px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.22);border-color:rgba(214,182,75,.9)}
+.home-hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:260px;padding:34px 30px;margin-bottom:20px;
+  border:1px solid rgba(235,211,132,.66);border-radius:26px;color:#fff;
+  background:linear-gradient(125deg,rgba(3,47,40,.97),rgba(5,103,83,.94),rgba(10,72,61,.97));
+  background-size:220% 220%;animation:noorHeroFlow 16s ease infinite;
+  box-shadow:0 20px 48px rgba(0,0,0,.24);
+}
+.home-hero::before,.home-hero::after{content:"";position:absolute;z-index:0;border:1px solid rgba(238,211,128,.24);border-radius:50%;pointer-events:none}
+.home-hero>*{position:relative;z-index:1}
+.home-hero::before{width:260px;height:260px;left:-65px;top:-95px;box-shadow:0 0 0 24px rgba(238,211,128,.035),0 0 0 52px rgba(238,211,128,.025);animation:noorOrbit 24s linear infinite}
+.home-hero::after{width:170px;height:170px;right:7%;bottom:-100px;box-shadow:0 0 0 20px rgba(255,255,255,.035);animation:noorOrbit 30s linear infinite reverse}
+.home-hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 12px;color:#f6e6ad;text-shadow:0 4px 20px rgba(0,0,0,.2)}
+.home-hero p{max-width:720px;line-height:2;font-size:17px;color:#f6fff9}
+.home-hero .owner-line{color:#ffe6a0;font-weight:bold;margin-top:16px}
+.home-hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.home-hero-actions button{border:1px solid #e8cf7b;border-radius:13px;padding:12px 18px;font-weight:bold;cursor:pointer;background:#f8e7a7;color:#16483d;transition:transform .2s,box-shadow .2s}
+.home-hero-actions button.secondary{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.5)}
+.home-hero-actions button:hover{transform:translateY(-3px);box-shadow:0 9px 18px rgba(0,0,0,.2)}
+.youth-intro{padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#f9f4df,#effaf4);border:1px solid #d6bd65;line-height:2}
+.youth-reciter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:18px}
+.youth-reciter-card{overflow:hidden;border:1px solid rgba(201,162,39,.65);border-radius:18px;background:#fffdf7;box-shadow:0 9px 24px rgba(0,0,0,.10);transition:transform .24s ease,box-shadow .24s ease}
+.youth-reciter-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(0,0,0,.17)}
+.youth-video{position:relative;width:100%;aspect-ratio:16/9;background:#062f29}
+.youth-video iframe{width:100%;height:100%;border:0;display:block}
+.youth-reciter-info{padding:14px 16px}
+.youth-reciter-info h3{margin:0 0 7px;color:#075e54}
+.youth-reciter-info p{margin:0;color:#53635d;line-height:1.8;font-size:14px}
+.youth-source-link{display:inline-block;margin-top:9px;color:#075e54;font-weight:bold;text-decoration:none;border-bottom:1px dashed #c9a227;padding-bottom:2px}
+.youth-source-link:hover{color:#9a7512}
+.visitor-start-chat{margin:8px 4px 0 0;background:linear-gradient(135deg,#075e54,#0c8068)!important;color:#fff!important;border-color:#c9a227!important}
+.visitor-start-chat:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.admin-conversation{transition:background .2s,border-color .2s,transform .2s}
+.admin-conversation:hover{transform:translateY(-2px)}
+@keyframes noorPatternDrift{from{background-position:0 0,22px 27px}to{background-position:260px 180px,-110px 205px}}
+@keyframes noorAmbient{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
+@keyframes noorHeaderFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes noorHeroFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes noorMoonFloat{0%,100%{transform:translateY(0) rotate(-18deg)}50%{transform:translateY(12px) rotate(-10deg)}}
+@keyframes noorTitleGlow{from{text-shadow:0 3px 16px rgba(255,226,140,.12)}to{text-shadow:0 3px 24px rgba(255,226,140,.42)}}
+@keyframes noorGoldPulse{0%,100%{opacity:.78}50%{opacity:1}}
+@keyframes noorOrbit{to{transform:rotate(360deg)}}
+@keyframes noorPageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.home-hero{padding:26px 20px;min-height:0}.home-hero p{font-size:15px}.home-hero-actions{flex-direction:column}.home-hero-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#063f36">
@@ -745,14 +841,17 @@ footer{
         <p>
             أهلًا بك في منصة نور الهدى.
             <br>
-            يجب تسجيل الاسم والعمر أولًا. سيتم إرسال بيانات التسجيل والـUID تلقائيًا إلى لوحة تحكم صاحب المنصة.
+            يجب تسجيل الاسم والعمر ورقم الهاتف أولًا. سيتم إرسال بيانات التسجيل والـUID تلقائيًا إلى لوحة تحكم صاحب المنصة، ولن يظهر رقم هاتفك للزوار.
         </p>
 
         <label for="userName">الاسم</label>
         <input id="userName" type="text" placeholder="اكتب اسمك" autocomplete="name" maxlength="80">
 
         <label for="userAge">العمر</label>
-        <input id="userAge" type="number" min="1" max="120" step="1" placeholder="اكتب عمرك" inputmode="numeric">
+        <input id="userAge" type="number" min="1" max="120" step="1" placeholder="اكتب عمرك" inputmode="numeric" required>
+
+        <label for="userPhone">رقم الهاتف (إجباري)</label>
+        <input id="userPhone" type="tel" placeholder="مثال: 01xxxxxxxxx" autocomplete="tel" inputmode="tel" maxlength="20" required>
 
         <button id="registerUserButton" type="button" class="gold-button" onclick="registerUser()">
             📝 تسجيل البيانات وإرسالها
@@ -761,7 +860,7 @@ footer{
 
         <div id="registrationUidPanel" class="admin-control-card" style="display:none;margin-top:14px;text-align:right;">
             <h3 style="margin-top:0;">✅ تم إرسال بياناتك لصاحب المنصة</h3>
-            <p>تم حفظ اسمك وعمرك والـUID في لوحة التحكم. انسخ الـUID واحتفظ به.</p>
+            <p>تم حفظ اسمك وعمرك ورقم هاتفك والـUID في لوحة التحكم. رقم هاتفك لا يظهر للزوار.</p>
             <label for="registrationUidValue">UID الخاص بك</label>
             <input id="registrationUidValue" type="text" readonly dir="ltr" style="font-size:13px;">
             <button type="button" class="action" style="margin-top:8px;" onclick="copyRegistrationUid()">📋 نسخ UID</button>
@@ -796,6 +895,7 @@ footer{
     <button onclick="showPage('home')">🏠 الرئيسية</button>
     <button onclick="showPage('quran')">📖 القرآن الكريم</button>
     <button onclick="showPage('recitation')">🎧 التلاوة</button>
+    <button onclick="showPage('youthRecitations')">🎙️ تلاوات للشباب</button>
     <button onclick="showPage('tafsir')">📚 التفسير</button>
     <button onclick="showPage('rulings')">⚖️ الأحكام</button>
     <button onclick="showPage('adhkar')">🤲 الأدعية والأذكار</button>
@@ -805,10 +905,15 @@ footer{
 </nav>
 
 <section id="home" class="page active">
-    <div class="card">
-        <h2>☾ مرحبًا بك في منصة نور الهدى</h2>
-        <p>منصة إسلامية مبسطة للقرآن الكريم والتلاوة والتفسير والأحكام والأدعية والأذكار.</p>
-        <p>إعداد: <b>يوسف أحمد شعلان</b></p>
+    <div class="home-hero">
+        <div style="color:#f4d987;font-weight:bold;letter-spacing:.4px;margin-bottom:12px;">☾ ✦ مساحة للقرآن والذكر ✦ ☽</div>
+        <h2>مرحبًا بك في منصة نور الهدى</h2>
+        <p>منصة إسلامية مبسطة تجمع القرآن الكريم والتلاوات والتفسير والأحكام والأدعية والأذكار، في واجهة متجددة بحركة هادئة ومريحة.</p>
+        <div class="owner-line">إعداد: يوسف أحمد شعلان</div>
+        <div class="home-hero-actions">
+            <button type="button" onclick="showPage('quran')">📖 ابدأ قراءة القرآن</button>
+            <button type="button" class="secondary" onclick="showPage('youthRecitations')">🎙️ استمع لتلاوات الشباب</button>
+        </div>
     </div>
 
     <div class="card">
@@ -817,6 +922,7 @@ footer{
         <div class="home-buttons">
             <button onclick="showPage('quran')">📖 القرآن الكريم</button>
             <button onclick="showPage('recitation')">🎧 التلاوة</button>
+            <button onclick="showPage('youthRecitations')">🎙️ تلاوات للشباب</button>
             <button onclick="showPage('tafsir')">📚 تفسير القرآن</button>
             <button onclick="showPage('rulings')">⚖️ الأحكام الشرعية</button>
             <button onclick="showPage('adhkar')">🤲 الأدعية والأذكار</button>
@@ -937,6 +1043,38 @@ footer{
     </div>
 </section>
 
+<section id="youthRecitations" class="page">
+    <div class="card">
+        <h2>🎙️ تلاوات للشباب</h2>
+        <div class="youth-intro">
+            أصوات قرآنية من المشاركين في برنامج «دولة التلاوة». اختر التسجيل للاستماع والمشاهدة داخل المنصة.
+            <br><b>تنبيه:</b> المقاطع معروضة من قنواتها الرسمية على YouTube، ولا يتم رفع أو إعادة استضافة الملفات الصوتية على المنصة.
+        </div>
+        <div class="youth-reciter-grid">
+            <article class="youth-reciter-card">
+                <div class="youth-video"><iframe src="https://www.youtube-nocookie.com/embed/Tz8a_sIHIHs" title="تلاوة محمد القلاجي من برنامج دولة التلاوة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="youth-reciter-info"><h3>محمد القلاجي</h3><p>تلاوة منشورة على قناة برنامج دولة التلاوة.</p><a class="youth-source-link" href="https://www.youtube.com/watch?v=Tz8a_sIHIHs" target="_blank" rel="noopener noreferrer">فتح التسجيل الأصلي</a></div>
+            </article>
+            <article class="youth-reciter-card">
+                <div class="youth-video"><iframe src="https://www.youtube-nocookie.com/embed/8it_5H03dwk" title="تلاوة محمد عبد الرحمن الخولي من دولة التلاوة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="youth-reciter-info"><h3>محمد عبد الرحمن الخولي</h3><p>مقطع من الموسم الثاني، منشور على قناة الحياة الرسمية.</p><a class="youth-source-link" href="https://www.youtube.com/watch?v=8it_5H03dwk" target="_blank" rel="noopener noreferrer">فتح التسجيل الأصلي</a></div>
+            </article>
+            <article class="youth-reciter-card">
+                <div class="youth-video"><iframe src="https://www.youtube-nocookie.com/embed/r6Q08wlGe3Q" title="تلاوة الحسين بركات من دولة التلاوة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="youth-reciter-info"><h3>الحسين بركات</h3><p>تلاوة منشورة على قناة الحياة الرسمية بتاريخ 26 ديسمبر 2026.</p><a class="youth-source-link" href="https://www.youtube.com/watch?v=r6Q08wlGe3Q" target="_blank" rel="noopener noreferrer">فتح التسجيل الأصلي</a></div>
+            </article>
+            <article class="youth-reciter-card">
+                <div class="youth-video"><iframe src="https://www.youtube-nocookie.com/embed/IOcOmMWDIJs" title="تلاوة محمد أيمن عبد العزيز ومحمد أبو ليلة من دولة التلاوة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="youth-reciter-info"><h3>محمد أيمن عبد العزيز ومحمد أبو ليلة</h3><p>مقطع مشترك من الجولة الثانية في الموسم الثاني.</p><a class="youth-source-link" href="https://www.youtube.com/watch?v=IOcOmMWDIJs" target="_blank" rel="noopener noreferrer">فتح التسجيل الأصلي</a></div>
+            </article>
+            <article class="youth-reciter-card">
+                <div class="youth-video"><iframe src="https://www.youtube-nocookie.com/embed/Y5U8psa-Iio" title="تلاوة عبد الرحمن فرج حافظ من دولة التلاوة" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+                <div class="youth-reciter-info"><h3>عبد الرحمن فرج حافظ</h3><p>تلاوة من سورة الأنعام، منشورة على قناة الحياة الرسمية.</p><a class="youth-source-link" href="https://www.youtube.com/watch?v=Y5U8psa-Iio" target="_blank" rel="noopener noreferrer">فتح التسجيل الأصلي</a></div>
+            </article>
+        </div>
+    </div>
+</section>
+
 <section id="tafsir" class="page">
     <div class="card">
 
@@ -1044,6 +1182,9 @@ footer{
             </label>
             <label>العمر
                 <input id="visitorAgeInput" type="number" min="1" max="120" placeholder="اكتب عمرك">
+            </label>
+            <label>رقم الهاتف
+                <input id="visitorPhoneInput" type="tel" placeholder="رقم الهاتف" autocomplete="tel" inputmode="tel" maxlength="20">
             </label>
             <label>المدينة / المنطقة
                 <input id="visitorResidenceInput" type="text" placeholder="المدينة أو المنطقة">
@@ -1249,7 +1390,7 @@ footer{
 
 <script>
 
-const NOOR_REGISTRATION_VERSION = "noor-visitor-reset-2026-12-28-v1";
+const NOOR_REGISTRATION_VERSION = "noor-visitor-reset-2026-12-29-phone-v2";
 window.NOOR_REGISTRATION_VERSION = NOOR_REGISTRATION_VERSION;
 
 // تصفير بيانات الاسم والعمر المحلية القديمة مرة واحدة على كل جهاز.
@@ -1257,7 +1398,7 @@ window.NOOR_REGISTRATION_VERSION = NOOR_REGISTRATION_VERSION;
 try {
     const resetKey = "noorVisitorResetVersion";
     if (localStorage.getItem(resetKey) !== NOOR_REGISTRATION_VERSION) {
-        ["noorUserName", "noorUserAge", "noorUserResidence"].forEach(k => localStorage.removeItem(k));
+        ["noorUserName", "noorUserAge", "noorUserResidence", "noorUserPhone"].forEach(k => localStorage.removeItem(k));
         localStorage.setItem(resetKey, NOOR_REGISTRATION_VERSION);
     }
 } catch (e) {
@@ -1267,11 +1408,14 @@ try {
 async function registerUser(){
     const nameElement = document.getElementById("userName");
     const ageElement = document.getElementById("userAge");
+    const phoneElement = document.getElementById("userPhone");
     const button = document.getElementById("registerUserButton");
     const status = document.getElementById("registrationStatus");
     const name = (nameElement?.value || "").trim();
     const ageText = (ageElement?.value || "").trim();
     const age = Number(ageText);
+    const phone = (phoneElement?.value || "").trim();
+    const phoneDigits = phone.replace(/\D/g, "");
 
     if (!name) {
         alert("من فضلك اكتب اسمك أولًا.");
@@ -1283,6 +1427,11 @@ async function registerUser(){
         ageElement?.focus();
         return;
     }
+    if (!phone || phoneDigits.length < 8 || phoneDigits.length > 15 || !/^[+0-9()\s-]+$/.test(phone)) {
+        alert("من فضلك اكتب رقم هاتف صحيحًا.");
+        phoneElement?.focus();
+        return;
+    }
     if (typeof window.submitNoorVisitorRegistration !== "function") {
         if (status) status.textContent = "⚠️ نظام التسجيل لم يكتمل تحميله. أعد تحميل الصفحة وحاول مرة أخرى.";
         return;
@@ -1291,7 +1440,7 @@ async function registerUser(){
     if (button) button.disabled = true;
     if (status) status.textContent = "⏳ جاري إنشاء UID وإرسال بيانات التسجيل إلى لوحة التحكم...";
     try {
-        const result = await window.submitNoorVisitorRegistration({ name, age });
+        const result = await window.submitNoorVisitorRegistration({ name, age, phone });
         const uidInput = document.getElementById("registrationUidValue");
         const uidPanel = document.getElementById("registrationUidPanel");
         if (uidInput) uidInput.value = result.uid;
@@ -3217,11 +3366,12 @@ let currentConversationId=localStorage.getItem("noorLiveConversationId")||null;
 let currentAdminConversationId=null;
 let unsubscribeMessages=null;
 let unsubscribeAdminMessages=null;
+let unsubscribeVisitorRegistration=null;
 const OWNER_UID="WCtZOcEYljPwxc3zGuq2sJFznyK2";
-const VISITOR_REGISTRATION_VERSION=window.NOOR_REGISTRATION_VERSION||"noor-visitor-reset-2026-12-28-v1";
+const VISITOR_REGISTRATION_VERSION=window.NOOR_REGISTRATION_VERSION||"noor-visitor-reset-2026-12-29-phone-v2";
 window.noorVisitorRegistered=false;
 const CONTROLLED_SECTIONS=[
-  ["quran","📖 القرآن الكريم"],["recitation","🎧 التلاوة"],["tafsir","📚 التفسير"],
+  ["quran","📖 القرآن الكريم"],["recitation","🎧 التلاوة"],["youthRecitations","🎙️ تلاوات للشباب"],["tafsir","📚 التفسير"],
   ["contact","💬 تواصل معي"],["rulings","⚖️ الأحكام والفتاوى"],["adhkar","📿 الأذكار"],["prayer","🕌 مواقيت الصلاة والقبلة"],["guide","🧭 الدليل"]
 ];
 window.platformSettings={enabled:true,disabledSections:[],blockedVisitorUids:[],welcomeMessage:""};
@@ -3254,12 +3404,14 @@ async function checkVisitorRegistration(user){
             localStorage.setItem("noorUserName",String(data.name||""));
             localStorage.setItem("noorUserAge",String(data.age??""));
             if(data.residence!=null)localStorage.setItem("noorUserResidence",String(data.residence));
+            if(data.phone!=null)localStorage.setItem("noorUserPhone",String(data.phone));
             fillVisitorProfile(data);
             setVisitorRegistrationGate(false);
         }else{
             localStorage.removeItem("noorUserName");
             localStorage.removeItem("noorUserAge");
             localStorage.removeItem("noorUserResidence");
+            localStorage.removeItem("noorUserPhone");
             setVisitorRegistrationGate(true);
         }
         return valid;
@@ -3271,7 +3423,7 @@ async function checkVisitorRegistration(user){
     }
 }
 
-window.submitNoorVisitorRegistration=async({name,age})=>{
+window.submitNoorVisitorRegistration=async({name,age,phone})=>{
     await authReady;
     if(auth.currentUser?.uid===OWNER_UID)throw new Error("OWNER_ACCOUNT_CANNOT_REGISTER_AS_VISITOR");
     if(!auth.currentUser || !auth.currentUser.isAnonymous){
@@ -3292,6 +3444,7 @@ window.submitNoorVisitorRegistration=async({name,age})=>{
         uid,
         name:String(name).trim(),
         age:Number(age),
+        phone:String(phone||"").trim(),
         registrationVersion:VISITOR_REGISTRATION_VERSION,
         updatedAt:serverTimestamp()
     };
@@ -3300,9 +3453,10 @@ window.submitNoorVisitorRegistration=async({name,age})=>{
 
     localStorage.setItem("noorUserName",payload.name);
     localStorage.setItem("noorUserAge",String(payload.age));
+    localStorage.setItem("noorUserPhone",payload.phone);
     localStorage.setItem("noorRegistrationResetVersion",VISITOR_REGISTRATION_VERSION);
     window.noorVisitorRegistered=true;
-    fillVisitorProfile({name:payload.name,age:payload.age});
+    fillVisitorProfile({name:payload.name,age:payload.age,phone:payload.phone});
     return {uid};
 };
 
@@ -3343,17 +3497,55 @@ async function initLiveChat(){
 
         box.style.display="block";
         await loadVisitorProfile();
+        await syncActiveVisitorConversation(currentUser.uid);
+        listenForOwnerStartedChat(currentUser.uid);
         status.innerHTML=currentConversationId?"💬 محادثتك محفوظة. يمكنك كتابة رسالة جديدة أو انتظار الرد.":"👋 اكتب سؤالك بالأسفل، وسيتم إنشاء محادثتك تلقائيًا.";
         if(currentConversationId)subscribeToMessages(currentConversationId);
     }catch(e){console.error(e);status.innerHTML="⚠️ تعذر الاتصال بخدمة المحادثة. تأكد من إعداد Firebase وAuthentication.";}
 }
 window.initLiveChat=initLiveChat;
 
+async function syncActiveVisitorConversation(uid){
+    if(!uid)return;
+    try{
+        const registration=await getDoc(doc(db,"visitorRegistrations",uid));
+        const activeId=registration.exists()?String(registration.data().activeConversationId||""):"";
+        if(!activeId)return;
+        const conversation=await getDoc(doc(db,"conversations",activeId));
+        if(conversation.exists() && conversation.data().visitorUid===uid){
+            currentConversationId=activeId;
+            localStorage.setItem("noorLiveConversationId",activeId);
+        }
+    }catch(e){console.warn("syncActiveVisitorConversation:",e);}
+}
+
+function listenForOwnerStartedChat(uid){
+    if(!uid)return;
+    if(unsubscribeVisitorRegistration){unsubscribeVisitorRegistration();unsubscribeVisitorRegistration=null;}
+    unsubscribeVisitorRegistration=onSnapshot(doc(db,"visitorRegistrations",uid),async snap=>{
+        if(!snap.exists())return;
+        const activeId=String(snap.data().activeConversationId||"");
+        if(!activeId || activeId===currentConversationId)return;
+        try{
+            const conversation=await getDoc(doc(db,"conversations",activeId));
+            if(!conversation.exists() || conversation.data().visitorUid!==uid)return;
+            currentConversationId=activeId;
+            localStorage.setItem("noorLiveConversationId",activeId);
+            const box=document.getElementById("chatBox");
+            const status=document.getElementById("chatStatus");
+            if(box)box.style.display="block";
+            if(status)status.textContent="💬 وصلت إليك رسالة جديدة من صاحب المنصة. يمكنك الرد من هنا.";
+            subscribeToMessages(activeId);
+        }catch(e){console.warn("listenForOwnerStartedChat:",e);}
+    },err=>console.warn("visitor registration listener:",err));
+}
+
 function fillVisitorProfile(profile){
     const p=profile||{};
     const map={
         visitorNameInput:p.name||"",
         visitorAgeInput:p.age||"",
+        visitorPhoneInput:p.phone||"",
         visitorResidenceInput:p.residence||""
     };
     Object.entries(map).forEach(([id,val])=>{
@@ -3398,6 +3590,7 @@ window.saveVisitorProfile=async()=>{
         const profile={
             name:document.getElementById("visitorNameInput")?.value.trim()||"",
             age:document.getElementById("visitorAgeInput")?.value.trim()||"",
+            phone:document.getElementById("visitorPhoneInput")?.value.trim()||"",
             residence:document.getElementById("visitorResidenceInput")?.value.trim()||""
         };
 
@@ -3407,6 +3600,7 @@ window.saveVisitorProfile=async()=>{
             {
                 name:profile.name,
                 age:Number(profile.age),
+                phone:profile.phone,
                 residence:profile.residence,
                 uid:currentUser.uid,
                 registrationVersion:VISITOR_REGISTRATION_VERSION,
@@ -3418,6 +3612,7 @@ window.saveVisitorProfile=async()=>{
         // نسخة محلية أيضًا حتى لا تختفي البيانات عند إعادة فتح القسم.
         localStorage.setItem("noorUserName",profile.name);
         localStorage.setItem("noorUserAge",profile.age);
+        localStorage.setItem("noorUserPhone",profile.phone);
         localStorage.setItem("noorUserResidence",profile.residence);
 
         if(status){
@@ -3454,6 +3649,7 @@ async function loadVisitorProfile(){
     fillVisitorProfile({
         name:localStorage.getItem("noorUserName")||"",
         age:localStorage.getItem("noorUserAge")||"",
+        phone:localStorage.getItem("noorUserPhone")||"",
         residence:localStorage.getItem("noorUserResidence")||""
     });
 
@@ -3465,6 +3661,7 @@ async function loadVisitorProfile(){
 
             if(data.name!=null)localStorage.setItem("noorUserName",String(data.name));
             if(data.age!=null)localStorage.setItem("noorUserAge",String(data.age));
+            if(data.phone!=null)localStorage.setItem("noorUserPhone",String(data.phone));
             if(data.residence!=null)localStorage.setItem("noorUserResidence",String(data.residence));
         }
     }catch(e){
@@ -3538,6 +3735,11 @@ window.sendChatMessage=async()=>{
                 visitorName:document.getElementById("visitorNameInput")?.value.trim()||localStorage.getItem("noorUserName")||"زائر"
             });
         }
+
+        await setDoc(doc(db,"visitorRegistrations",currentUser.uid),{
+            activeConversationId:currentConversationId,
+            activeConversationUpdatedAt:serverTimestamp()
+        },{merge:true});
 
         await addDoc(collection(db,"conversations",currentConversationId,"messages"),{
             sender:"visitor",
@@ -3767,6 +3969,7 @@ window.loadAdminVisitorRegistrations=async()=>{
             item.style.cursor="default";
             item.innerHTML="<strong>👤 "+escapeHtml(data.name||"زائر")+"</strong>"+
                 "<div style='margin-top:6px;'>العمر: "+escapeHtml(data.age??"غير مسجل")+"</div>"+
+                "<div style='margin-top:6px;'>📞 الهاتف: <span dir='ltr'>"+escapeHtml(data.phone||"غير مسجل")+"</span></div>"+
                 "<div class='admin-user-profile'><b>🆔 UID:</b> <code dir='ltr'>"+escapeHtml(data.uid||id)+"</code></div>"+
                 "<div class='chat-meta'>تاريخ التسجيل: "+escapeHtml(chatTime(data.createdAt||data.updatedAt))+"</div>";
             const copy=document.createElement("button");
@@ -3776,6 +3979,12 @@ window.loadAdminVisitorRegistrations=async()=>{
             copy.textContent="📋 نسخ UID";
             copy.addEventListener("click",()=>window.copyAdminVisitorUid(data.uid||id));
             item.appendChild(copy);
+            const chat=document.createElement("button");
+            chat.type="button";
+            chat.className="action visitor-start-chat";
+            chat.textContent="💬 بدء دردشة";
+            chat.addEventListener("click",()=>window.startVisitorChat(data.uid||id,data.name||"زائر"));
+            item.appendChild(chat);
             container.appendChild(item);
         });
         const count=document.createElement("div");
@@ -3785,6 +3994,62 @@ window.loadAdminVisitorRegistrations=async()=>{
     }catch(e){
         console.error("loadAdminVisitorRegistrations:",e);
         container.textContent="⚠️ تعذر تحميل التسجيلات. تأكد من نشر قاعدة visitorRegistrations في Firestore.";
+    }
+};
+
+window.startVisitorChat=async(uid,visitorName)=>{
+    currentUser=auth.currentUser||currentUser;
+    if(!currentUser || currentUser.uid!==OWNER_UID){alert("يجب تسجيل الدخول بحساب صاحب المنصة أولًا.");return;}
+    uid=String(uid||"").trim();
+    if(!uid){alert("UID الزائر غير متاح.");return;}
+    try{
+        const registrationRef=doc(db,"visitorRegistrations",uid);
+        const registrationSnap=await getDoc(registrationRef);
+        if(!registrationSnap.exists()){alert("تعذر العثور على تسجيل هذا الزائر.");return;}
+        const registrationData=registrationSnap.data();
+        const displayName=visitorName||registrationData.name||"زائر";
+        let conversationId=String(registrationData.activeConversationId||"");
+        let conversationData=null;
+
+        if(conversationId){
+            const existing=await getDoc(doc(db,"conversations",conversationId));
+            if(existing.exists() && existing.data().visitorUid===uid){
+                conversationData=existing.data();
+            }else{
+                conversationId="";
+            }
+        }
+
+        if(!conversationId){
+            const newConversation=await addDoc(collection(db,"conversations"),{
+                visitorUid:uid,
+                visitorName:displayName,
+                visitorAge:registrationData.age??"",
+                question:"بدأ صاحب المنصة محادثة معك.",
+                initiatedBy:"owner",
+                createdAt:serverTimestamp(),
+                updatedAt:serverTimestamp(),
+                answered:true
+            });
+            conversationId=newConversation.id;
+            await addDoc(collection(db,"conversations",conversationId,"messages"),{
+                sender:"owner",
+                text:"السلام عليكم ورحمة الله وبركاته. هذه محادثة مباشرة من صاحب منصة نور الهدى. يمكنك الرد هنا في أي وقت.",
+                createdAt:serverTimestamp()
+            });
+            await updateDoc(registrationRef,{
+                activeConversationId:conversationId,
+                activeConversationUpdatedAt:serverTimestamp()
+            });
+            conversationData={visitorUid:uid,visitorName:displayName,question:"بدأ صاحب المنصة محادثة معك.",initiatedBy:"owner",answered:true};
+        }
+
+        const repliesTab=document.querySelector(".admin-tabs .admin-tab:nth-child(2)");
+        window.showAdminView("replies",repliesTab);
+        selectAdminConversation(conversationId,conversationData||{visitorUid:uid,visitorName:displayName,question:"محادثة مباشرة"});
+    }catch(e){
+        console.error("startVisitorChat:",e);
+        alert("تعذر بدء الدردشة. راجع صلاحيات قراءة وكتابة visitorRegistrations و conversations في قواعد Firestore.");
     }
 };
 
