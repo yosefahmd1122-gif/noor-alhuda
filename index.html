@@ -442,28 +442,6 @@ footer{
     font-weight:bold;
 }
 
-/* شريط الصلاة على النبي */
-#salawatMessage{
-    position:fixed;
-    top:0;
-    left:0;
-    right:0;
-    z-index:10001;
-    background:#c9a227;
-    color:#26352f;
-    padding:14px 20px;
-    text-align:center;
-    font-size:20px;
-    font-weight:bold;
-    cursor:pointer;
-    display:none;
-    box-shadow:0 3px 12px rgba(0,0,0,.25);
-}
-
-#salawatMessage:hover{
-    background:#e4c85b;
-}
-
 @media(max-width:600px){
 
     header h1{
@@ -513,11 +491,6 @@ footer{
     .reciter-search-box button{
         width:100%;
     }
-
-    #salawatMessage{
-        font-size:17px;
-        padding:12px;
-    }
 }
 
 /* ===============================
@@ -535,6 +508,9 @@ footer{
 .admin-panel{margin-top:18px;border-top:1px solid #d8e7e1;padding-top:18px}
 .admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .admin-conversations{display:grid;gap:10px;margin-top:14px}
+.visitor-activity-event{padding:10px 12px;border:1px solid #d8e7e1;border-radius:10px;background:#fff;margin:7px 0;line-height:1.8}
+.visitor-activity-event small{display:block;color:#60736e}
+.visitor-activity-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
 .admin-conversation{width:100%;text-align:right;border:1px solid #d8e7e1;border-radius:14px;background:#fff;padding:15px;cursor:pointer}
 .admin-conversation:hover{background:#fff8da;border-color:#d4af37}
 .admin-selected-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -880,15 +856,18 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
     </div>
 </div>
 
-<!-- شريط الصلاة على النبي -->
-<div id="salawatMessage" onclick="playSalawat()">
-    ☾ صلوا على النبي ﷺ ☽
-</div>
 
-<header>
+<div id="requiredReplyOverlay" style="display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.82);align-items:center;justify-content:center;padding:18px;">
+ <div style="width:min(560px,100%);background:#fff;border:3px solid #c9a227;border-radius:18px;padding:22px;color:#26352f;box-shadow:0 15px 50px #0008;">
+  <h2 style="color:#075e54;margin-top:0;">📩 رسالة من صاحب المنصة</h2><p id="requiredReplyMessage" style="white-space:pre-wrap;line-height:1.8;"></p>
+  <label for="requiredReplyText">اكتب ردك للمتابعة:</label><textarea id="requiredReplyText" rows="4" style="width:100%;margin:10px 0;padding:12px;border:1px solid #aaa;border-radius:10px;"></textarea>
+  <button id="requiredReplySubmit" type="button" class="action" style="width:100%;" onclick="submitRequiredVisitorReply()">📤 إرسال الرد والمتابعة</button><div id="requiredReplyStatus" role="status" style="margin-top:10px;"></div>
+ </div>
+</div>
+\n<header>
     <h1>منصة نور الهدى</h1>
     <div class="owner">يوسف أحمد شعلان</div>
-    <p>القرآن الكريم • التلاوة • التفسير • الأحكام • الأدعية والأذكار</p>
+    <p>القرآن الكريم • التلاوة • التفسير • الأدعية والأذكار</p>
 </header>
 
 <nav>
@@ -897,7 +876,6 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
     <button onclick="showPage('recitation')">🎧 التلاوة</button>
     <button onclick="showPage('youthRecitations')">🎙️ تلاوات للشباب</button>
     <button onclick="showPage('tafsir')">📚 التفسير</button>
-    <button onclick="showPage('rulings')">⚖️ الأحكام</button>
     <button onclick="showPage('adhkar')">🤲 الأدعية والأذكار</button>
     <button onclick="showPage('prayer'); loadPrayerTools()">🕌 مواقيت الصلاة والقبلة</button>
     <button onclick="showPage('guide')">📘 دليل المنصة</button>
@@ -908,7 +886,7 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
     <div class="home-hero">
         <div style="color:#f4d987;font-weight:bold;letter-spacing:.4px;margin-bottom:12px;">☾ ✦ مساحة للقرآن والذكر ✦ ☽</div>
         <h2>مرحبًا بك في منصة نور الهدى</h2>
-        <p>منصة إسلامية مبسطة تجمع القرآن الكريم والتلاوات والتفسير والأحكام والأدعية والأذكار، في واجهة متجددة بحركة هادئة ومريحة.</p>
+        <p>منصة إسلامية مبسطة تجمع القرآن الكريم والتلاوات والتفسير والأدعية والأذكار، في واجهة متجددة بحركة هادئة ومريحة.</p>
         <div class="owner-line">إعداد: يوسف أحمد شعلان</div>
         <div class="home-hero-actions">
             <button type="button" onclick="showPage('quran')">📖 ابدأ قراءة القرآن</button>
@@ -924,7 +902,6 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
             <button onclick="showPage('recitation')">🎧 التلاوة</button>
             <button onclick="showPage('youthRecitations')">🎙️ تلاوات للشباب</button>
             <button onclick="showPage('tafsir')">📚 تفسير القرآن</button>
-            <button onclick="showPage('rulings')">⚖️ الأحكام الشرعية</button>
             <button onclick="showPage('adhkar')">🤲 الأدعية والأذكار</button>
             <button onclick="showPage('prayer'); loadPrayerTools()">🕌 مواقيت الصلاة والقبلة</button>
             <button onclick="showPage('guide')">📘 دليل المنصة</button>
@@ -1270,8 +1247,9 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
                 <div id="adminView-visitors" class="admin-view">
                     <div class="admin-control-card" style="margin-bottom:14px;">
                         <div class="admin-panel-head"><h4>📋 تسجيلات الزوار الجديدة</h4><button type="button" class="action" onclick="loadAdminVisitorRegistrations()">🔄 تحديث التسجيلات</button></div>
-                        <p class="small-note">تظهر هنا بيانات كل زائر سجّل اسمه وعمره، ومعها UID الذي تم إرساله تلقائيًا إلى لوحة التحكم.</p>
+                        <p class="small-note">تظهر هنا بيانات التسجيل، وسجل الأقسام والميزات التي استخدمها كل زائر، مع التاريخ والساعة والمدة التقريبية. لا يتم تسجيل كلمات المرور أو نصوص الرسائل أو محتوى الملفات.</p>
                         <div id="adminVisitorRegistrations" class="admin-conversations">⏳ جاري تحميل التسجيلات...</div>
+                        <div id="visitorActivityDetails" class="admin-control-card" style="display:none;margin-top:14px;"></div>
                     </div>
                     <div class="admin-control-grid">
                         <div class="admin-control-card">
@@ -1314,32 +1292,6 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
     </div>
 </section>
 
-<section id="rulings" class="page">
-    <div class="card">
-
-        <h2>⚖️ الأحكام والفتاوى</h2>
-
-        <input
-            id="rulingQuestion"
-            type="text"
-            placeholder="اكتب سؤالك هنا..."
-        >
-
-        <button
-            type="button"
-            class="action"
-            onclick="searchRuling()"
-        >
-            🔎 البحث عن الحكم
-        </button>
-
-        <div id="rulingResult" class="result-box">
-            اكتب موضوع الحكم ثم اضغط بحث.
-        </div>
-
-    </div>
-</section>
-
 <section id="adhkar" class="page">
     <div class="card">
 
@@ -1370,9 +1322,6 @@ nav button:hover,.home-buttons button:hover,.action:hover,.gold-button:hover{
 
         <h3>📚 التفسير</h3>
         <p>اختر السورة ورقم الآية وسيظهر التفسير داخل المنصة مباشرة، ويمكنك أيضًا الضغط على أي آية من القرآن لفتح تفسيرها تلقائيًا.</p>
-
-        <h3>⚖️ الأحكام</h3>
-        <p>ابحث عن الحكم الشرعي.</p>
 
         <h3>🕌 مواقيت الصلاة والقبلة</h3>
         <p>اختر المدينة أو اسمح باستخدام موقعك لعرض مواقيت الصلاة. يمكن تشغيل البوصلة الحية على الأجهزة المدعومة، وقد يحتاج المتصفح إلى إذن الموقع والحركة.</p>
@@ -1514,6 +1463,9 @@ async function loginOwnerFromWelcome(){
 }
 
 function showPage(id){
+    if(document.getElementById("requiredReplyOverlay")?.style.display==="flex")return;
+
+    if(typeof window.noorTrackSection === "function") window.noorTrackSection(id);
 
     document
         .querySelectorAll(".page")
@@ -3236,88 +3188,9 @@ function searchDhikr(){
    شريط الصلاة على النبي ﷺ
 ===================================================== */
 
-function showSalawatMessage(){
 
-    const message =
-        document.getElementById(
-            "salawatMessage"
-        );
 
-    if(message){
 
-        message.style.display =
-            "block";
-
-    }
-
-}
-
-function playSalawat(){
-
-    const message =
-        document.getElementById(
-            "salawatMessage"
-        );
-
-    if(message){
-
-        message.style.display =
-            "none";
-
-    }
-
-    if(
-        !("speechSynthesis" in window) ||
-        !("SpeechSynthesisUtterance" in window)
-    ){
-
-        return;
-
-    }
-
-    window.speechSynthesis.cancel();
-
-    const speech =
-        new SpeechSynthesisUtterance(
-            "صلوا على النبي"
-        );
-
-    speech.lang =
-        "ar-SA";
-
-    speech.rate =
-        0.85;
-
-    speech.pitch =
-        1;
-
-    speech.volume =
-        1;
-
-    const voices =
-        window.speechSynthesis.getVoices();
-
-    const arabicVoice =
-        voices.find(
-            voice =>
-                voice.lang &&
-                voice.lang
-                    .toLowerCase()
-                    .startsWith("ar")
-        );
-
-    if(arabicVoice){
-
-        speech.voice =
-            arabicVoice;
-
-    }
-
-    window.speechSynthesis.speak(
-        speech
-    );
-
-}
 
 /* =====================================================
    البداية
@@ -3335,7 +3208,6 @@ window.addEventListener(
 
         loadReciters(false);
 
-        showSalawatMessage();
 
     }
 );
@@ -3372,12 +3244,61 @@ const VISITOR_REGISTRATION_VERSION=window.NOOR_REGISTRATION_VERSION||"noor-visit
 window.noorVisitorRegistered=false;
 const CONTROLLED_SECTIONS=[
   ["quran","📖 القرآن الكريم"],["recitation","🎧 التلاوة"],["youthRecitations","🎙️ تلاوات للشباب"],["tafsir","📚 التفسير"],
-  ["contact","💬 تواصل معي"],["rulings","⚖️ الأحكام والفتاوى"],["adhkar","📿 الأذكار"],["prayer","🕌 مواقيت الصلاة والقبلة"],["guide","🧭 الدليل"]
+  ["contact","💬 تواصل معي"],["adhkar","📿 الأذكار"],["prayer","🕌 مواقيت الصلاة والقبلة"],["guide","🧭 الدليل"]
 ];
 window.platformSettings={enabled:true,disabledSections:[],blockedVisitorUids:[],welcomeMessage:""};
 
 function escapeHtml(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
 function chatTime(ts){try{const d=ts?.toDate?ts.toDate():new Date(ts);return Number.isNaN(d.getTime())?"":d.toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"});}catch(e){return "";}}
+
+// سجل نشاط الزائر: يسجل الأقسام والميزات دون تسجيل محتوى الحقول أو الرسائل.
+let visitorActivityUid=null, visitorActivitySessionId=null, visitorActivitySection=null, visitorSectionStartedAt=0, visitorSessionStartedAt=0;
+const visitorSectionNames={home:"الرئيسية",quran:"القرآن الكريم",recitation:"التلاوة",youthRecitations:"تلاوات للشباب",tafsir:"التفسير",adhkar:"الأدعية والأذكار",prayer:"مواقيت الصلاة والقبلة",guide:"دليل المنصة",contact:"تواصل معي"};
+async function writeVisitorActivity(type,details={}){
+    if(!visitorActivityUid||!visitorActivitySessionId||currentUser?.uid!==visitorActivityUid)return;
+    try{
+        await addDoc(collection(db,"visitorRegistrations",visitorActivityUid,"activity"),{
+            type,sessionId:visitorActivitySessionId,details,
+            occurredAt:serverTimestamp(),clientTime:new Date().toISOString()
+        });
+    }catch(e){console.warn("Visitor activity was not saved:",e);}
+}
+function finishVisitorSection(){
+    if(!visitorActivitySection||!visitorSectionStartedAt)return;
+    const duration=Math.max(0,Math.round((Date.now()-visitorSectionStartedAt)/1000));
+    const old=visitorActivitySection;
+    visitorActivitySection=null;visitorSectionStartedAt=0;
+    writeVisitorActivity("section_exit",{section:old,sectionName:visitorSectionNames[old]||old,durationSeconds:duration});
+}
+function startVisitorActivity(uid){
+    if(!uid||uid===OWNER_UID||visitorActivityUid===uid)return;
+    visitorActivityUid=uid;visitorActivitySessionId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+    visitorSessionStartedAt=Date.now();
+    writeVisitorActivity("session_start",{userAgent:navigator.userAgent.slice(0,180)});
+    const active=document.querySelector(".page.active")?.id||"home";
+    window.noorTrackSection(active);
+}
+window.noorTrackSection=function(id){
+    if(!visitorActivityUid||currentUser?.uid!==visitorActivityUid||!window.noorVisitorRegistered)return;
+    if(visitorActivitySection===id)return;
+    finishVisitorSection();visitorActivitySection=id;visitorSectionStartedAt=Date.now();
+    writeVisitorActivity("section_enter",{section:id,sectionName:visitorSectionNames[id]||id});
+};
+// يسجل اسم الزر/الميزة فقط، ولا يسجل نصوص المدخلات أو محتوى المحادثات.
+document.addEventListener("click",event=>{
+    if(!visitorActivityUid||currentUser?.uid!==visitorActivityUid||!window.noorVisitorRegistered)return;
+    const button=event.target.closest("button");if(!button||button.disabled)return;
+    if(button.closest("#adminPanel")||button.closest("#welcomeScreen"))return;
+    const label=(button.innerText||button.getAttribute("aria-label")||"زر غير مسمى").replace(/\s+/g," ").trim().slice(0,90);
+    if(!label)return;
+    const section=document.querySelector(".page.active")?.id||"home";
+    writeVisitorActivity("feature_use",{section,sectionName:visitorSectionNames[section]||section,feature:label});
+},true);
+document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden"&&visitorActivityUid){finishVisitorSection();writeVisitorActivity("session_pause",{durationSeconds:Math.max(0,Math.round((Date.now()-visitorSessionStartedAt)/1000))});}
+    else if(document.visibilityState==="visible"&&visitorActivityUid){const active=document.querySelector(".page.active")?.id||"home";visitorActivitySection=active;visitorSectionStartedAt=Date.now();writeVisitorActivity("session_resume",{section:active,sectionName:visitorSectionNames[active]||active});}
+});
+window.addEventListener("pagehide",()=>{if(visitorActivityUid){finishVisitorSection();writeVisitorActivity("session_end",{durationSeconds:Math.max(0,Math.round((Date.now()-visitorSessionStartedAt)/1000))});}});
 
 function setVisitorRegistrationGate(show){
     const gate=document.getElementById("welcomeScreen");
@@ -3407,6 +3328,9 @@ async function checkVisitorRegistration(user){
             if(data.phone!=null)localStorage.setItem("noorUserPhone",String(data.phone));
             fillVisitorProfile(data);
             setVisitorRegistrationGate(false);
+            watchVisitorReplyRequirement(user.uid);
+            applyRequiredReply(data);
+            startVisitorActivity(user.uid);
         }else{
             localStorage.removeItem("noorUserName");
             localStorage.removeItem("noorUserAge");
@@ -3457,6 +3381,9 @@ window.submitNoorVisitorRegistration=async({name,age,phone})=>{
     localStorage.setItem("noorRegistrationResetVersion",VISITOR_REGISTRATION_VERSION);
     window.noorVisitorRegistered=true;
     fillVisitorProfile({name:payload.name,age:payload.age,phone:payload.phone});
+    startVisitorActivity(uid);
+    watchVisitorReplyRequirement(uid);
+    applyRequiredReply((await getDoc(ref)).data());
     return {uid};
 };
 
@@ -3948,6 +3875,86 @@ window.copyAdminVisitorUid=async(uid)=>{
         if(status)status.textContent="تعذر النسخ التلقائي؛ حدد UID وانسخه يدويًا.";
     }
 };
+window.showVisitorActivity=async(uid,name)=>{
+    currentUser=auth.currentUser||currentUser;
+    const panel=document.getElementById("visitorActivityDetails");
+    if(!panel)return;
+    if(!currentUser||currentUser.uid!==OWNER_UID){alert("يجب تسجيل الدخول بحساب صاحب المنصة أولًا.");return;}
+    panel.style.display="block";panel.innerHTML="⏳ جاري تحميل سجل نشاط "+escapeHtml(name||"الزائر")+"...";
+    try{
+        const snap=await getDocs(query(collection(db,"visitorRegistrations",uid,"activity"),orderBy("occurredAt","desc")));
+        const events=snap.docs.map(d=>d.data());
+        const title=document.createElement("h4");title.textContent="📊 سجل نشاط: "+(name||"الزائر");panel.replaceChildren(title);
+        const id=document.createElement("div");id.className="admin-note";id.textContent="UID: "+uid;panel.appendChild(id);
+        if(!events.length){const empty=document.createElement("p");empty.textContent="لا توجد أنشطة مسجلة لهذا الزائر حتى الآن.";panel.appendChild(empty);return;}
+        events.forEach(ev=>{
+            const row=document.createElement("div");row.className="visitor-activity-event";
+            const date=ev.occurredAt?.toDate?ev.occurredAt.toDate():new Date(ev.clientTime||Date.now());
+            const dateText=Number.isNaN(date.getTime())?"وقت غير متاح":date.toLocaleString("ar-EG",{dateStyle:"full",timeStyle:"medium"});
+            let desc="نشاط";
+            if(ev.type==="session_start")desc="بدأ جلسة استخدام";
+            else if(ev.type==="session_end")desc="انتهت الجلسة — المدة التقريبية "+(ev.details?.durationSeconds??0)+" ثانية";
+            else if(ev.type==="session_pause")desc="غادر الصفحة أو أخفاها — المدة حتى الآن "+(ev.details?.durationSeconds??0)+" ثانية";
+            else if(ev.type==="session_resume")desc="عاد إلى المنصة";
+            else if(ev.type==="section_enter")desc="فتح قسم: "+(ev.details?.sectionName||ev.details?.section||"غير معروف");
+            else if(ev.type==="section_exit")desc="غادر قسم: "+(ev.details?.sectionName||ev.details?.section||"غير معروف")+" — مدة الاستخدام "+(ev.details?.durationSeconds??0)+" ثانية";
+            else if(ev.type==="feature_use")desc="استخدم ميزة/زر: "+(ev.details?.feature||"غير معروف")+" — داخل "+(ev.details?.sectionName||ev.details?.section||"قسم غير معروف");
+            row.innerHTML="<b>"+escapeHtml(desc)+"</b><small>🕒 "+escapeHtml(dateText)+"</small>";
+            panel.appendChild(row);
+        });
+        const note=document.createElement("p");note.className="small-note";note.textContent="المدد تقريبية؛ قد لا يُسجل حدث الخروج عند انقطاع الإنترنت أو إغلاق المتصفح بالقوة.";panel.appendChild(note);
+    }catch(e){console.error("showVisitorActivity:",e);panel.textContent="تعذر تحميل سجل النشاط. تأكد من إضافة صلاحيات مجموعة activity في قواعد Firestore.";}
+};
+
+window.requireVisitorReply=async(uid,visitorName)=>{
+    currentUser=auth.currentUser||currentUser;
+    if(!currentUser||currentUser.uid!==OWNER_UID){alert("يجب تسجيل الدخول بحساب صاحب المنصة.");return;}
+    const message=prompt("اكتب الرسالة التي يجب على الزائر الرد عليها قبل دخول المنصة:");
+    if(message===null)return;
+    if(!message.trim()){alert("اكتب رسالة واضحة للزائر.");return;}
+    try{
+        await updateDoc(doc(db,"visitorRegistrations",String(uid)),{
+            requiredReply:{active:true,message:message.trim(),requestedAt:serverTimestamp(),requestedBy:OWNER_UID}
+        });
+        alert("تم إرسال طلب الرد إلى "+(visitorName||"الزائر")+". لن يستطيع متابعة استخدام المنصة حتى يرسل ردًا.");
+    }catch(e){console.error(e);alert("تعذر إرسال طلب الرد. تحقق من صلاحيات visitorRegistrations في Firestore.");}
+};
+window.submitRequiredVisitorReply=async()=>{
+    const user=auth.currentUser||currentUser;
+    const input=document.getElementById("requiredReplyText"),status=document.getElementById("requiredReplyStatus"),btn=document.getElementById("requiredReplySubmit");
+    const response=String(input?.value||"").trim();
+    if(!user||user.uid===OWNER_UID)return;
+    if(response.length<5){if(status)status.textContent="اكتب ردًا واضحًا لا يقل عن 5 أحرف.";return;}
+    if(btn)btn.disabled=true;if(status)status.textContent="⏳ جارٍ إرسال الرد...";
+    try{
+        await updateDoc(doc(db,"visitorRegistrations",user.uid),{
+            "requiredReply.active":false,
+            "requiredReply.response":response,
+            "requiredReply.respondedAt":serverTimestamp()
+        });
+        if(input)input.value="";
+        if(status)status.textContent="✅ تم إرسال ردك.";
+        const overlay=document.getElementById("requiredReplyOverlay");if(overlay)overlay.style.display="none";
+    }catch(e){console.error(e);if(status)status.textContent="تعذر إرسال الرد. حاول مرة أخرى.";}
+    finally{if(btn)btn.disabled=false;}
+};
+function applyRequiredReply(data){
+    const overlay=document.getElementById("requiredReplyOverlay");
+    if(!overlay)return;
+    const active=!!data?.requiredReply?.active;
+    const message=document.getElementById("requiredReplyMessage");
+    if(message)message.textContent=data?.requiredReply?.message||"";
+    overlay.style.display=active?"flex":"none";
+    document.body.style.overflow=active?"hidden":"";
+}
+function watchVisitorReplyRequirement(uid){
+    if(unsubscribeVisitorRegistration){unsubscribeVisitorRegistration();unsubscribeVisitorRegistration=null;}
+    if(!uid||uid===OWNER_UID)return;
+    unsubscribeVisitorRegistration=onSnapshot(doc(db,"visitorRegistrations",uid),snap=>{
+        applyRequiredReply(snap.exists()?snap.data():null);
+    },err=>console.warn("required reply listener:",err));
+}
+
 window.loadAdminVisitorRegistrations=async()=>{
     currentUser=auth.currentUser||currentUser;
     const container=document.getElementById("adminVisitorRegistrations");
@@ -3985,6 +3992,21 @@ window.loadAdminVisitorRegistrations=async()=>{
             chat.textContent="💬 بدء دردشة";
             chat.addEventListener("click",()=>window.startVisitorChat(data.uid||id,data.name||"زائر"));
             item.appendChild(chat);
+            const activity=document.createElement("button");
+            activity.type="button";activity.className="action visitor-start-chat";activity.style.marginTop="8px";
+            activity.textContent="📊 عرض كل النشاط";
+            activity.addEventListener("click",()=>window.showVisitorActivity(data.uid||id,data.name||"زائر"));
+            item.appendChild(activity);
+            const force=document.createElement("button");
+            force.type="button";force.className="danger-small";force.style.marginTop="8px";
+            force.textContent="📩 إلزام بالرد";
+            force.addEventListener("click",()=>window.requireVisitorReply(data.uid||id,data.name||"زائر"));
+            item.appendChild(force);
+            if(data.requiredReply?.response){
+                const reply=document.createElement("div");reply.className="admin-note";reply.style.marginTop="8px";
+                reply.textContent="✅ رد الزائر: "+String(data.requiredReply.response).slice(0,500);
+                item.appendChild(reply);
+            }
             container.appendChild(item);
         });
         const count=document.createElement("div");
