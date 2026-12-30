@@ -4078,15 +4078,76 @@ window.startVisitorChat=async(uid,visitorName)=>{
 window.loadAdminConversations=async()=>{
     currentUser=auth.currentUser||currentUser;
     if(!currentUser||currentUser.uid!==OWNER_UID){alert("يجب تسجيل الدخول بحساب صاحب المنصة أولًا.");return;}
-    const c=document.getElementById("adminConversations");c.innerHTML="⏳ جاري تحميل أسئلة الزوار...";
+    const c=document.getElementById("adminConversations");
+    if(!c)return;
+    c.innerHTML="⏳ جاري تحميل أسئلة وردود الزوار...";
     try{
-        const snap=await getDocs(collection(db,"conversations"));
-        const rows=snap.docs.map(d=>({id:d.id,data:d.data()})).sort((a,b)=>(b.data.updatedAt?.toMillis?a.data.updatedAt.toMillis():0)-(a.data.updatedAt?.toMillis?b.data.updatedAt.toMillis():0));
-        if(!rows.length){c.innerHTML="لا توجد أسئلة حتى الآن.";renderDashboardStats();return;}
+        const [conversationsSnap, registrationsSnap]=await Promise.all([
+            getDocs(collection(db,"conversations")),
+            getDocs(collection(db,"visitorRegistrations"))
+        ]);
+        const rows=conversationsSnap.docs.map(d=>({id:d.id,data:d.data()})).sort((a,b)=>
+            (b.data.updatedAt?.toMillis?b.data.updatedAt.toMillis():0)-
+            (a.data.updatedAt?.toMillis?a.data.updatedAt.toMillis():0)
+        );
         c.innerHTML="";
-        rows.forEach(r=>{const x=r.data,el=document.createElement("button");el.type="button";el.className="admin-conversation "+(x.answered?"answered":"unanswered");el.innerHTML="<strong>"+escapeHtml(x.visitorName||"زائر")+"</strong> — "+(x.answered?"✅ تم الرد":"🟡 بانتظار الرد")+"<div style='margin-top:7px;line-height:1.8;'>"+escapeHtml(x.question||"")+"</div><div class='admin-user-profile'><b>🆔 UID:</b> <code>"+escapeHtml(x.visitorUid||"غير متاح")+"</code></div><span class='chat-meta'>آخر تحديث: "+escapeHtml(chatTime(x.updatedAt))+"</span>";el.onclick=()=>selectAdminConversation(r.id,x);c.appendChild(el);});
+        const questionsTitle=document.createElement("h4");
+        questionsTitle.textContent="💬 أسئلة ومحادثات الزوار";
+        c.appendChild(questionsTitle);
+        if(!rows.length){
+            const empty=document.createElement("div");empty.className="admin-note";empty.textContent="لا توجد أسئلة أو محادثات عادية حتى الآن.";c.appendChild(empty);
+        }else{
+            rows.forEach(r=>{
+                const x=r.data,el=document.createElement("button");
+                el.type="button";el.className="admin-conversation "+(x.answered?"answered":"unanswered");
+                el.innerHTML="<strong>"+escapeHtml(x.visitorName||"زائر")+"</strong> — "+(x.answered?"✅ تم الرد":"🟡 بانتظار الرد")+
+                    "<div style='margin-top:7px;line-height:1.8;'>"+escapeHtml(x.question||"")+"</div>"+
+                    "<div class='admin-user-profile'><b>🆔 UID:</b> <code>"+escapeHtml(x.visitorUid||"غير متاح")+"</code></div>"+
+                    "<span class='chat-meta'>آخر تحديث: "+escapeHtml(chatTime(x.updatedAt))+"</span>";
+                el.onclick=()=>selectAdminConversation(r.id,x);c.appendChild(el);
+            });
+        }
+
+        // ردود طلب «إلزام بالرد» تُعرض هنا أيضًا، بجوار المحادثات العادية.
+        const replies=[];
+        registrationsSnap.forEach(d=>{
+            const data=d.data();
+            const response=data.requiredReply?.response;
+            if(typeof response==="string"&&response.trim())replies.push({id:d.id,data,response:response.trim()});
+        });
+        replies.sort((a,b)=>{
+            const ta=a.data.requiredReply?.respondedAt?.toMillis?a.data.requiredReply.respondedAt.toMillis():0;
+            const tb=b.data.requiredReply?.respondedAt?.toMillis?b.data.requiredReply.respondedAt.toMillis():0;
+            return tb-ta;
+        });
+        const repliesTitle=document.createElement("h4");
+        repliesTitle.style.marginTop="18px";
+        repliesTitle.textContent="📩 ردود الزوار على طلبات صاحب المنصة";
+        c.appendChild(repliesTitle);
+        if(!replies.length){
+            const empty=document.createElement("div");empty.className="admin-note";empty.textContent="لا توجد ردود على طلبات إلزام الرد حتى الآن.";c.appendChild(empty);
+        }else{
+            replies.forEach(({id,data,response})=>{
+                const item=document.createElement("div");
+                item.className="admin-conversation answered";
+                item.style.cursor="default";
+                const date=data.requiredReply?.respondedAt;
+                item.innerHTML="<strong>👤 "+escapeHtml(data.name||"زائر")+"</strong>"+
+                    "<div style='margin-top:7px;line-height:1.8;white-space:pre-wrap;'>"+escapeHtml(response)+"</div>"+
+                    "<div class='admin-user-profile'><b>🆔 UID:</b> <code dir='ltr'>"+escapeHtml(data.uid||id)+"</code></div>"+
+                    "<span class='chat-meta'>🕒 تاريخ الرد: "+escapeHtml(chatTime(date))+"</span>";
+                const chatButton=document.createElement("button");
+                chatButton.type="button";chatButton.className="action";chatButton.style.marginTop="8px";
+                chatButton.textContent="💬 فتح دردشة الزائر";
+                chatButton.addEventListener("click",()=>window.startVisitorChat(data.uid||id,data.name||"زائر"));
+                item.appendChild(chatButton);c.appendChild(item);
+            });
+        }
         renderDashboardStats();
-    }catch(e){console.error(e);c.innerHTML="⚠️ تعذر تحميل الأسئلة. تأكد من صلاحيات Firestore.";}
+    }catch(e){
+        console.error("loadAdminConversations:",e);
+        c.innerHTML="⚠️ تعذر تحميل الأسئلة والردود. تأكد من صلاحيات قراءة conversations و visitorRegistrations في Firestore.";
+    }
 };
 function subscribeToAdminMessages(conversationId,visitorName){
     if(unsubscribeAdminMessages){
